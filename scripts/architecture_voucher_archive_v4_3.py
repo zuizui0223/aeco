@@ -114,6 +114,7 @@ def filter_points(path,audit,t):
                 # No redistribution of source records. Screen licenses explicitly.
                 lic=d.license.str.lower().str.strip().str.rstrip("/")
                 allowed=lic.str.fullmatch(r"(?:https?://creativecommons\.org/(?:licenses/(?:by|by-nc)/4\.0|publicdomain/zero/1\.0)|cc[_ -]?(?:by[_ -]?nc|by|0)[_ -]?(?:4\.0|1\.0)?)")
+                allowed=allowed|lic.isin(["cc0_1_0","cc_by_4_0","cc_by_nc_4_0"])
                 d=d.loc[allowed];count["licensed_rows"]+=len(d)
                 license_counts.update(d.license.tolist());datasets.update(d.datasetKey.unique())
                 q=d[["species","decimalLongitude_numeric","decimalLatitude_numeric","year_numeric"]].copy()
