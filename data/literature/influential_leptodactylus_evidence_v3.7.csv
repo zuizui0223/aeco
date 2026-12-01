@@ -1,0 +1,7 @@
+species,source_group,historical_portfolio,evidence_tier,source_url,notes
+Leptodactylus furnarius,fuscus,foam_burrow,direct_primary,https://doi.org/10.14393/ufu.di.2001.5,Field observations of underground reproductive chambers and foam-producing tadpoles; breeding-site wetland reported
+Leptodactylus gracilis,fuscus,foam_burrow,clade_and_compilation_only,https://doi.org/10.2994/SAJH-D-13-00022.1,Species group documented; species-specific original observation not yet verified
+Leptodactylus plaumanni,fuscus,foam_burrow,clade_and_compilation_only,https://doi.org/10.2994/SAJH-D-13-00022.1,Species group documented; species-specific original observation not yet verified
+Leptodactylus troglodytes,fuscus,foam_burrow,direct_primary,https://repositorio.bc.ufg.br/riserver/api/core/bitstreams/a2aeb067-a783-41f3-bbb1-210b356a5451/content,Published chamber measurements and egg-containing foam nests; extracted page text inspected
+Leptodactylus melanonotus,melanonotus,foam_floating,placement_ambiguity_secondary,https://panamabiota.org/stri/taxa/index.php?clid=3&taxauthid=1&tid=11106,STRI species account cites Savage 2002 for shoreline or shallow depression use; historical floating-only portfolio may be incomplete; no automatic recoding
+Leptodactylus natalensis,melanonotus,foam_depression,secondary_species_specific,https://labherpeto.cb.ufrn.br/pdf/Santos%26Freire2006leptodactylus.pdf,Species-specific account cites Santos and Amorim 2005 for foam in excavated pool-edge cavities; original 2005 text not retrieved
