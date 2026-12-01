@@ -1,0 +1,14 @@
+# V4.1 verified — aligned map and inventory comparison (2026-12-01 JST)
+
+PR #26, run 46654494237, job 142667158255 succeeded on 54daf090ee1ca6285bbb42ca52046ab631276e15. Artifact 15490887072 downloaded and SHA256 d43275fd65621949e8a96bbd394867bce7d3b8c5384924c0fdd78861768be238 matched API. Summary member SHA256 811082df37017bccf10b4e80a4542dbd214190059ad2e23ec105e403b5436ff8. Local Python independently reaggregated all 24 metric summaries from the four pool/draw/geo-draw CSV triples, including both label-null tails and geographic lower tails; max discrepancy 1.78e-15. Individual permutation assignments not independently regenerated.
+
+| Matched case | Cells | Range delta | Survey delta | Paired delta (range minus survey) | Primary lower tail |
+|---|---:|---:|---:|---:|---:|
+| 200 km all refs |30|-.095498|-.237269|+.141771|.9495|
+| 200 km three sites |30|-.093380|-.174054|+.080674|.7645|
+| 100 km three sites |36|-.030237|-.216928|+.186691|.9740|
+| 200 km shared presence |30|-.111889|-.222111|+.110222|.8945|
+
+Primary includes 209 inventory sites and 182 references; 242 common candidate trait taxa, 232 represented, 102 builders, five variable strata and 46 variable builders; all 30 pools touched in both. Map/survey median trait-known richness 42/23.5, median taxonomic incidence Jaccard .486842. 117/862 (13.6%) survey species-cell pairs not present in historical map representation; 667/1412 (47.2%) map pairs not recorded in survey lists. Neither is an estimated false-positive/negative rate. Paired primary upper tail .1095; 100-km secondary upper tail .0495 is opposite to frozen direction and unadjusted, not confirmatory. Hypothesis of a stronger negative range-map residual unsupported; no equivalence claim. All secondary geographic partitions have zero variable strata split, because this restricted region supplies no informative 60x30 degree geographic contrasts. Their nominal tail 1 is degenerate, not a geographic null result.
+
+Decision: stop treating global versus regional comparisons as a representation effect. A genuine test of broad geographic sorting needs a global point-record frame, not another subdivision of the Brazilian inventories. Herrera-Lopera et al. 2025 (doi:10.1002/ece3.71137) reports 246,384 curated amphibian locality-year records, 4,891 taxa. Dryad doi:10.5061/dryad.hx3ffbgms lists a 1.25 GB archive with data_KnowBR_format.csv (Species, Longitude, Latitude, Counts), based on GBIF doi:10.15468/dl.gv57xr. Their published README limits redistribution of the modified occurrence data under CC BY-NC 4.0. Use for academic analysis with attribution; do not publish raw coordinates or occurrence records. Global point records are not complete survey inventories. New data access and exact schema are unverified, and original 2021 trait workbook remains unrecovered.
