@@ -1,0 +1,599 @@
+{
+  "status": "completed_macro_coverage_and_provider_composition_diagnostic",
+  "run_id": 46573938630,
+  "prepare_job_id": 142391607974,
+  "analyze_job_id": 142392217697,
+  "source_commit": "6ca22ef6ea17301ac20828d8899d0e7ac07950738535d",
+  "artifact_id": 15452505530,
+  "artifact_zip_sha256": "11c360032ddee28d4e62580c40ee8103e9f9e465a500b8a304676d73199bd876",
+  "audit": {
+    "zip_digest_matches_api": true,
+    "case_background_unique_cell_guild_rows": 52,
+    "all_52_background_queries_succeeded": true,
+    "scope": "Verified result ZIP and reconciled aggregate case/background rows; no independent raw occurrence recollection."
+  },
+  "taxonomy": [
+    {
+      "guild": "Asian_Caiusa",
+      "family_key": 3335,
+      "species": [
+        {
+          "original": "Caiusa borneoensis",
+          "aliases": [
+            "Caiusa borneoensis"
+          ],
+          "matches": [
+            {
+              "usageKey": 9140472,
+              "acceptedUsageKey": null,
+              "scientificName": "Caiusa borneoensis Rognes, 2015",
+              "canonicalName": "Caiusa borneoensis",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "ACCEPTED",
+              "family": "Calliphoridae",
+              "familyKey": 3335,
+              "confidence": 99
+            }
+          ],
+          "candidate_keys": [
+            9140472
+          ],
+          "resolved_key": 9140472
+        },
+        {
+          "original": "Caiusa coomani",
+          "aliases": [
+            "Caiusa coomani",
+            "Phumosia coomani"
+          ],
+          "matches": [
+            {
+              "usageKey": 9061022,
+              "acceptedUsageKey": null,
+              "scientificName": "Caiusa coomani Séguy, 1948",
+              "canonicalName": "Caiusa coomani",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "ACCEPTED",
+              "family": "Calliphoridae",
+              "familyKey": 3335,
+              "confidence": 99
+            },
+            {
+              "usageKey": null,
+              "acceptedUsageKey": null,
+              "scientificName": null,
+              "canonicalName": null,
+              "rank": null,
+              "matchType": "NONE",
+              "status": null,
+              "family": null,
+              "familyKey": null,
+              "confidence": null
+            }
+          ],
+          "candidate_keys": [
+            9061022
+          ],
+          "resolved_key": 9061022
+        },
+        {
+          "original": "Caiusa karrakerae",
+          "aliases": [
+            "Caiusa karrakerae"
+          ],
+          "matches": [
+            {
+              "usageKey": 8910567,
+              "acceptedUsageKey": null,
+              "scientificName": "Caiusa karrakerae Rognes, 2015",
+              "canonicalName": "Caiusa karrakerae",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "ACCEPTED",
+              "family": "Calliphoridae",
+              "familyKey": 3335,
+              "confidence": 99
+            }
+          ],
+          "candidate_keys": [
+            8910567
+          ],
+          "resolved_key": 8910567
+        },
+        {
+          "original": "Caiusa kurahashii",
+          "aliases": [
+            "Caiusa kurahashii"
+          ],
+          "matches": [
+            {
+              "usageKey": 8894890,
+              "acceptedUsageKey": null,
+              "scientificName": "Caiusa kurahashii Rognes, 2015",
+              "canonicalName": "Caiusa kurahashii",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "ACCEPTED",
+              "family": "Calliphoridae",
+              "familyKey": 3335,
+              "confidence": 99
+            }
+          ],
+          "candidate_keys": [
+            8894890
+          ],
+          "resolved_key": 8894890
+        },
+        {
+          "original": "Caiusa violacea",
+          "aliases": [
+            "Caiusa violacea",
+            "Phumosia violacea",
+            "Caiusa dubiosa"
+          ],
+          "matches": [
+            {
+              "usageKey": 1504755,
+              "acceptedUsageKey": 1504754,
+              "scientificName": "Caiusa violacea Séguy, 1925",
+              "canonicalName": "Caiusa violacea",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "SYNONYM",
+              "family": "Calliphoridae",
+              "familyKey": 3335,
+              "confidence": 99,
+              "accepted_name": "Phumosia violacea"
+            },
+            {
+              "usageKey": 1504754,
+              "acceptedUsageKey": null,
+              "scientificName": "Phumosia violacea (Séguy, 1925)",
+              "canonicalName": "Phumosia violacea",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "ACCEPTED",
+              "family": "Calliphoridae",
+              "familyKey": 3335,
+              "confidence": 99
+            },
+            {
+              "usageKey": 1504775,
+              "acceptedUsageKey": 1504773,
+              "scientificName": "Caiusa dubiosa Villeneuve, 1927",
+              "canonicalName": "Caiusa dubiosa",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "SYNONYM",
+              "family": "Calliphoridae",
+              "familyKey": 3335,
+              "confidence": 99,
+              "accepted_name": "Phumosia testacea"
+            }
+          ],
+          "candidate_keys": [
+            1504754,
+            1504773
+          ],
+          "resolved_key": null
+        }
+      ],
+      "resolved_keys": [
+        8894890,
+        8910567,
+        9061022,
+        9140472
+      ],
+      "individual": {
+        "Caiusa kurahashii": {
+          "key": 8894890,
+          "dated_georef_hits": 0
+        },
+        "Caiusa karrakerae": {
+          "key": 8910567,
+          "dated_georef_hits": 0
+        },
+        "Caiusa coomani": {
+          "key": 9061022,
+          "dated_georef_hits": 2
+        },
+        "Caiusa borneoensis": {
+          "key": 9140472,
+          "dated_georef_hits": 0
+        }
+      }
+    },
+    {
+      "guild": "American_Gastrops",
+      "family_key": 5549,
+      "species": [
+        {
+          "original": "Gastrops niger",
+          "aliases": [
+            "Gastrops niger",
+            "Beckeriella niger"
+          ],
+          "matches": [
+            {
+              "usageKey": 1619772,
+              "acceptedUsageKey": null,
+              "scientificName": "Gastrops niger Williston, 1897",
+              "canonicalName": "Gastrops niger",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "ACCEPTED",
+              "family": "Ephydridae",
+              "familyKey": 5549,
+              "confidence": 99
+            },
+            {
+              "usageKey": null,
+              "acceptedUsageKey": null,
+              "scientificName": null,
+              "canonicalName": null,
+              "rank": null,
+              "matchType": "NONE",
+              "status": null,
+              "family": null,
+              "familyKey": null,
+              "confidence": null
+            }
+          ],
+          "candidate_keys": [
+            1619772
+          ],
+          "resolved_key": 1619772
+        },
+        {
+          "original": "Gastrops willistoni",
+          "aliases": [
+            "Gastrops willistoni",
+            "Beckeriella willistoni"
+          ],
+          "matches": [
+            {
+              "usageKey": 1619775,
+              "acceptedUsageKey": null,
+              "scientificName": "Gastrops willistoni Cresson, 1914",
+              "canonicalName": "Gastrops willistoni",
+              "rank": "SPECIES",
+              "matchType": "EXACT",
+              "status": "ACCEPTED",
+              "family": "Ephydridae",
+              "familyKey": 5549,
+              "confidence": 99
+            },
+            {
+              "usageKey": null,
+              "acceptedUsageKey": null,
+              "scientificName": null,
+              "canonicalName": null,
+              "rank": null,
+              "matchType": "NONE",
+              "status": null,
+              "family": null,
+              "familyKey": null,
+              "confidence": null
+            }
+          ],
+          "candidate_keys": [
+            1619775
+          ],
+          "resolved_key": 1619775
+        }
+      ],
+      "resolved_keys": [
+        1619772,
+        1619775
+      ],
+      "individual": {
+        "Gastrops niger": {
+          "key": 1619772,
+          "dated_georef_hits": 15
+        },
+        "Gastrops willistoni": {
+          "key": 1619775,
+          "dated_georef_hits": 3
+        }
+      }
+    }
+  ],
+  "ci_result": {
+    "status": "recipient_macro_coverage_and_case_background_pilot",
+    "frame": {
+      "n_frame_cells": 1135,
+      "species": 1698,
+      "n_native_centers": 13959,
+      "source_provenance": {
+        "nunes2021_frozen_normalized": {
+          "source_run": 45580337928,
+          "artifact_id": 15006670942,
+          "csv_sha256": "dbf2eff9d9f4a476dcaef3c1a5c2f00e05859a93b14e582cde9e26630af0af43",
+          "original_workbook_sha256": "3ec2b6ab0d457cf6bcd4bcbabd7bf51aa2ea3f1ec898d297f1f68a46a883b964"
+        },
+        "amphibians_dist.rda": {
+          "url": "https://raw.githubusercontent.com/RS-eco/rasterSp/8c007900ceb2679f8aee04aec4d936648df5191b/data/amphibians_dist.rda",
+          "final_url": "https://raw.githubusercontent.com/RS-eco/rasterSp/8c007900ceb2679f8aee04aec4d936648df5191b/data/amphibians_dist.rda",
+          "bytes": 305884,
+          "sha256": "f197cff80d0de3f9b3b7e524540903db429a549c4dea2d5d462079cfac478f84"
+        }
+      },
+      "domains": {
+        "Asian_Caiusa": {
+          "n_cells": 286,
+          "blocks": 11,
+          "host_family_present": 242,
+          "strict_exposed_present": 240,
+          "sheltered_present": 0
+        },
+        "American_Gastrops": {
+          "n_cells": 538,
+          "blocks": 10,
+          "host_family_present": 479,
+          "strict_exposed_present": 469,
+          "sheltered_present": 406
+        }
+      }
+    },
+    "target_support": {
+      "Asian_Caiusa": {
+        "status": "retrieved",
+        "dated_georef_hits": 2,
+        "records_retained": 2,
+        "retained_cells": 1,
+        "skipped": {},
+        "basis": {
+          "MATERIAL_SAMPLE": 2
+        },
+        "n_datasets": 1,
+        "top_dataset_fraction": 1,
+        "country_counts": [
+          {
+            "field": "BASIS_OF_RECORD",
+            "counts": [
+              {
+                "name": "MATERIAL_SAMPLE",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "field": "COUNTRY",
+            "counts": [
+              {
+                "name": "CN",
+                "count": 2
+              }
+            ]
+          }
+        ],
+        "n_case_cells_in_trait_frame": 1,
+        "case_blocks": 1,
+        "retained_case_hits_in_frame": 2,
+        "retained_records_by_resolved_species": {
+          "Caiusa kurahashii": 0,
+          "Caiusa karrakerae": 0,
+          "Caiusa coomani": 2,
+          "Caiusa borneoensis": 0
+        },
+        "outside_trait_frame_cell_count": 0,
+        "case_cells_with_human_obs": 0,
+        "case_cells_recent2010": 1,
+        "case_cells_known_uncertainty": 0,
+        "case_cells_with_host_family": 1,
+        "case_cells_with_strict_exposed_host": 1,
+        "case_cells_with_original_exposed_host": 1,
+        "case_cells_with_sheltered_host": 0,
+        "prequery_background_cells": 16
+      },
+      "American_Gastrops": {
+        "status": "retrieved",
+        "dated_georef_hits": 18,
+        "records_retained": 18,
+        "retained_cells": 4,
+        "skipped": {},
+        "basis": {
+          "HUMAN_OBSERVATION": 3,
+          "PRESERVED_SPECIMEN": 10,
+          "MATERIAL_SAMPLE": 5
+        },
+        "n_datasets": 5,
+        "top_dataset_fraction": 0.4444444444444444,
+        "country_counts": [
+          {
+            "field": "BASIS_OF_RECORD",
+            "counts": [
+              {
+                "name": "PRESERVED_SPECIMEN",
+                "count": 10
+              },
+              {
+                "name": "MATERIAL_SAMPLE",
+                "count": 5
+              },
+              {
+                "name": "HUMAN_OBSERVATION",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "field": "COUNTRY",
+            "counts": [
+              {
+                "name": "US",
+                "count": 13
+              },
+              {
+                "name": "BR",
+                "count": 3
+              },
+              {
+                "name": "PE",
+                "count": 2
+              }
+            ]
+          }
+        ],
+        "n_case_cells_in_trait_frame": 3,
+        "case_blocks": 2,
+        "retained_case_hits_in_frame": 5,
+        "retained_records_by_resolved_species": {
+          "Gastrops niger": 15,
+          "Gastrops willistoni": 3
+        },
+        "outside_trait_frame_cell_count": 1,
+        "case_cells_with_human_obs": 2,
+        "case_cells_recent2010": 2,
+        "case_cells_known_uncertainty": 1,
+        "case_cells_with_host_family": 3,
+        "case_cells_with_strict_exposed_host": 3,
+        "case_cells_with_original_exposed_host": 3,
+        "case_cells_with_sheltered_host": 3,
+        "prequery_background_cells": 32
+      }
+    },
+    "n_completed": 52,
+    "groups": {
+      "American_Gastrops": {
+        "n": 35,
+        "queries_succeeded": 35,
+        "supported_cases": 1,
+        "supported_background": 4,
+        "paired_blocks": 0,
+        "block_diagnostics": [],
+        "block_balanced_deltas": {},
+        "positive_exposed_fraction_blocks": 0,
+        "model": {
+          "status": "insufficient_support_before_climate"
+        }
+      },
+      "Asian_Caiusa": {
+        "n": 17,
+        "queries_succeeded": 17,
+        "supported_cases": 1,
+        "supported_background": 1,
+        "paired_blocks": 1,
+        "block_diagnostics": [
+          {
+            "block": "9_5",
+            "cases": 1,
+            "background": 1,
+            "exposed_fraction_case_mean": 0.2727272727272727,
+            "exposed_fraction_background_family_weighted_mean": 0.3333333333333333,
+            "exposed_fraction_delta": -0.06060606060606061,
+            "host_fraction_case_mean": 0.36363636363636365,
+            "host_fraction_background_family_weighted_mean": 0.3333333333333333,
+            "host_fraction_delta": 0.03030303030303033,
+            "host_strict_fraction_case_mean": 0.75,
+            "host_strict_fraction_background_family_weighted_mean": 1,
+            "host_strict_fraction_delta": -0.25,
+            "Asian_Caiusa_host_strict_exposed_case_mean": 3,
+            "Asian_Caiusa_host_strict_exposed_background_family_weighted_mean": 2,
+            "Asian_Caiusa_host_strict_exposed_delta": 1,
+            "Asian_Caiusa_host_known_case_mean": 4,
+            "Asian_Caiusa_host_known_background_family_weighted_mean": 2,
+            "Asian_Caiusa_host_known_delta": 2
+          }
+        ],
+        "block_balanced_deltas": {
+          "exposed_fraction_delta": -0.06060606060606061,
+          "host_fraction_delta": 0.03030303030303033,
+          "host_strict_fraction_delta": -0.25,
+          "Asian_Caiusa_host_strict_exposed_delta": 1,
+          "Asian_Caiusa_host_known_delta": 2
+        },
+        "positive_exposed_fraction_blocks": 0,
+        "model": {
+          "status": "insufficient_support_before_climate"
+        }
+      }
+    },
+    "climate": {
+      "status": "not_attempted_support_gate_failed"
+    },
+    "limits": [
+      "Historical 0.5-degree frog range centers, exact historical traits; missing traits not absence. Strict E excludes any ground or uncertain mode; not measured nests.",
+      "Case-conditioned geographical frame; controls are background where same family observed, not verified absences. Counts reflect observer effort, collection and taxonomic history, possibly host-rearing records.",
+      "Two guilds are two lineage-specific tests, not seven independent origins; synonym ambiguity excluded.",
+      "Matched block descriptive comparisons are not climate-controlled or causal; model only if prespecified support gate passes. No land-cover covariates in this pilot.",
+      "No animal visual response, foam visitation by Pieridae, egg fertilization, population density, actual resource supply or global causality."
+    ]
+  },
+  "local_provider_composition": {
+    "source_artifact_id": 15008616157,
+    "source_zip_sha256": "94d92276a11b5ab0542898d28fe40fc79084172143499a845cdd5b28669e5f16",
+    "scales": {
+      "100": {
+        "n_cells": 3556,
+        "n_cells_exposed_present": 2831,
+        "n_spatial_blocks": 30,
+        "same_block_same_richness_strata_with_2plus_cells": 277,
+        "n_cells_in_strata": 3457,
+        "variable_exposed_strata": 214,
+        "strata_range_ge20pp": 87,
+        "strata_zero_vs_positive": 77,
+        "median_range_within_strata": 0.11764705882352941,
+        "adjacent_equal_richness_pairs": 2260,
+        "adjacent_equal_richness_pairs_different_exposed": 153,
+        "adjacent_equal_richness_pairs_ge20pp_difference": 20,
+        "adjacent_equal_richness_pairs_zero_vs_positive": 36,
+        "max_adjacent_equal_richness_difference_pp": 33.333333333333336,
+        "pair_mean_absolute_difference_pp": 0.8201680278584559,
+        "pair_median_absolute_difference_pp": 0
+      },
+      "200": {
+        "n_cells": 1135,
+        "n_cells_exposed_present": 922,
+        "n_spatial_blocks": 32,
+        "same_block_same_richness_strata_with_2plus_cells": 198,
+        "n_cells_in_strata": 987,
+        "variable_exposed_strata": 146,
+        "strata_range_ge20pp": 53,
+        "strata_zero_vs_positive": 49,
+        "median_range_within_strata": 0.10818713450292397,
+        "adjacent_equal_richness_pairs": 439,
+        "adjacent_equal_richness_pairs_different_exposed": 55,
+        "adjacent_equal_richness_pairs_ge20pp_difference": 5,
+        "adjacent_equal_richness_pairs_zero_vs_positive": 15,
+        "max_adjacent_equal_richness_difference_pp": 25.000000000000007,
+        "pair_mean_absolute_difference_pp": 1.3183538394147292,
+        "pair_median_absolute_difference_pp": 0
+      }
+    },
+    "limits": "Same source at both grains. Original provisional potential exposure includes ground modes. Exact known-trait richness matched, not actual total frog richness. Shared species and overlapping pairs; descriptive, not independent replication or causal estimates."
+  },
+  "local_strict_host_family_composition": {
+    "source_artifact_id": 15452505530,
+    "Asian_Caiusa": {
+      "domain_cells": 286,
+      "host_family_cells": 242,
+      "strict_exposure_cells": 240,
+      "sheltered_cells": 0,
+      "median_fraction_within_host_family": 0.7207792207792207,
+      "correlation_strict_richness_with_known_host_family_richness": 0.9187046898935272,
+      "same_block_same_host_richness_strata": 42,
+      "variable_strata": 31,
+      "strata_range_ge20pp": 20,
+      "strata_zero_vs_positive": 1,
+      "median_stratum_range": 0.1602564102564103
+    },
+    "American_Gastrops": {
+      "domain_cells": 538,
+      "host_family_cells": 479,
+      "strict_exposure_cells": 469,
+      "sheltered_cells": 406,
+      "median_fraction_within_host_family": 0.4,
+      "correlation_strict_richness_with_known_host_family_richness": 0.7473448596953792,
+      "same_block_same_host_richness_strata": 48,
+      "variable_strata": 35,
+      "strata_range_ge20pp": 24,
+      "strata_zero_vs_positive": 3,
+      "median_stratum_range": 0.18333333333333335
+    },
+    "limits": "Predefined rectangular domains and >=5 trait-known species frame. Host family membership is not proven host use for each species. Counts are range-based potential, not actual nest availability. Strong spatial dependence and richness correlation. No recipient model."
+  },
+  "decision": "Both documented nest-fly guilds fail the frozen coverage gate. No climate-adjusted effect or spatial CV estimate produced. Presence of strict potential host exposure at four recipient-record cells is not enrichment; strict exposure widespread in host-family cells (240/242 and 469/479). Avoid drawing a positive conclusion from presence overlap or fishing for generic fly families. Provider traits vary at fixed richness; adjacent cells mostly match. Next obtain museum/locality records and direct host-use network data or choose a broader, independently documented recipient guild before new outcome extraction."
+}
