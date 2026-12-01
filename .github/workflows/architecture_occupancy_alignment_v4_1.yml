@@ -1,0 +1,53 @@
+name: AECO V4.1 aligned range and observed inventories
+on:
+  pull_request:
+    branches: [analysis/architecture-coordinate-code-v4.0.1]
+    paths:
+      - 'scripts/architecture_occupancy_alignment_v4_1.py'
+      - '.github/workflows/architecture_occupancy_alignment_v4_1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y libarchive-tools
+      - run: python -m pip install pandas numpy scipy pyproj pyreadr xarray netCDF4 openpyxl xlrd
+      - uses: actions/download-artifact@v4
+        with:
+          name: aeco-seed-occurrence-v1.3
+          run-id: 45580337928
+          github-token: ${{ github.token }}
+          path: scratch/v3.0_traits
+      - uses: actions/download-artifact@v4
+        with:
+          name: v31-biogenic-architecture
+          run-id: 46601010674
+          github-token: ${{ github.token }}
+          path: scratch/v31
+      - uses: actions/download-artifact@v4
+        with:
+          name: v38-source-expansion
+          run-id: 46620926838
+          github-token: ${{ github.token }}
+          path: scratch/v38
+      - uses: actions/download-artifact@v4
+        with:
+          name: v401-coordinate-code
+          run-id: 46649977103
+          github-token: ${{ github.token }}
+          path: scratch/v401
+      - run: OPENBLAS_NUM_THREADS=1 python scripts/architecture_occupancy_alignment_v4_1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v41-occupancy-alignment
+          path: results/v4.1/
+          if-no-files-found: error
