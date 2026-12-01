@@ -1,0 +1,1232 @@
+{
+  "status": "verified_global_reproductive_architecture_pilot",
+  "run_id": 46601010674,
+  "job_id": 142481908695,
+  "source_commit": "634add48da34a0dd53c364f8261b3d2b3ed89d9c",
+  "artifact_id": 15462954880,
+  "artifact_sha256": "c0f15bf7abe727fe8996b0bf4adc6222731e17aed0f2ad14bf69b92d6b2933be",
+  "source_trait_audit": {
+    "original_unique_names": 2010,
+    "original_any_constructed": 523,
+    "range_matched_any_constructed": 439
+  },
+  "audit": {
+    "zip_digest_matches_api": true,
+    "member_sha256": {
+      "adjacent_pairs_100km.csv": "f732bc3aebac22cbfd8bba091cc4e2ff533473671b03489357b9b29115077ae1",
+      "adjacent_pairs_200km.csv": "ae8629ffea08ecc56fe453722641e94068c17b5640b37380fa134b3d74d47496",
+      "architecture_crosswalk.json": "78517072b34af1e7fbaa1c0c0efe44dfeb872557a019cffb855e02a42af5e908",
+      "architecture_grid_100km.csv": "ac72e747c5a2e3a72958547ecb5b47e6670225232a23e1554d65faca384ea7c7",
+      "architecture_grid_200km.csv": "ed1d7135a30058d4924df660954c1bd5b7d12932985d2210515807d3f3765ae4",
+      "species_portfolios.csv": "78e047448657c667731c1ab7b86a69b1a6a0bfc222bbb01dad6e2cc2ca0e0fea",
+      "summary.json": "da859ffc29eea5e7a285952daa1c7e0b5558f8ebf383536ce107961a7be6cbfa"
+    },
+    "observed_and_null_means_recomputed_from_grid_rows": true,
+    "scope": "All nine all-grid observed/expected alpha metric means per scale and adjacent-pair block-weighted beta means checked; permutation distributions not independently rerun."
+  },
+  "local_block_sensitivity": {
+    "100": {
+      "all": {
+        "cells": 3556,
+        "blocks": 30,
+        "negative": 18,
+        "positive": 10,
+        "tie": 2,
+        "loo": [
+          -0.2376004399528876,
+          -0.14287322612438802
+        ],
+        "cell_weighted_delta": -0.18713072940030792
+      },
+      "coverage50": {
+        "cells": 317,
+        "blocks": 16,
+        "negative": 11,
+        "positive": 5,
+        "tie": 0,
+        "loo": [
+          -0.3394416056661065,
+          -0.21358433557035944
+        ]
+      },
+      "coverage75": {
+        "cells": 36,
+        "blocks": 3,
+        "negative": 2,
+        "positive": 1,
+        "tie": 0,
+        "loo": [
+          -0.3053607214428856,
+          0.052990596577771054
+        ]
+      }
+    },
+    "200": {
+      "all": {
+        "cells": 1135,
+        "blocks": 32,
+        "negative": 18,
+        "positive": 11,
+        "tie": 3,
+        "loo": [
+          -0.2573838470999196,
+          -0.17017168294449514
+        ],
+        "cell_weighted_delta": -0.2156824662540941
+      },
+      "coverage50": {
+        "cells": 95,
+        "blocks": 14,
+        "negative": 11,
+        "positive": 3,
+        "tie": 0,
+        "loo": [
+          -0.6040083883858388,
+          -0.4301906674739296
+        ]
+      },
+      "coverage75": {
+        "cells": 18,
+        "blocks": 2,
+        "negative": 1,
+        "positive": 1,
+        "tie": 0,
+        "loo": [
+          -0.6192384769539079,
+          0.1639946559786239
+        ]
+      }
+    }
+  },
+  "ci_result": {
+    "status": "global_historical_trait_portfolio_null_model",
+    "source_csv_sha256": "dbf2eff9d9f4a476dcaef3c1a5c2f00e05859a93b14e582cde9e26630af0af43",
+    "source_range_provenance": {
+      "amphibians_dist.rda": {
+        "url": "https://raw.githubusercontent.com/RS-eco/rasterSp/8c007900ceb2679f8aee04aec4d936648df5191b/data/amphibians_dist.rda",
+        "final_url": "https://raw.githubusercontent.com/RS-eco/rasterSp/8c007900ceb2679f8aee04aec4d936648df5191b/data/amphibians_dist.rda",
+        "bytes": 305884,
+        "sha256": "f197cff80d0de3f9b3b7e524540903db429a549c4dea2d5d462079cfac478f84"
+      }
+    },
+    "n_matched_species": 1698,
+    "n_species_with_documented_construction": 439,
+    "n_range_species_total": 6393,
+    "n_species_by_state": {
+      "no_documented_external_construction": 1294,
+      "nonfroth_constructed_burrow": 168,
+      "nonfroth_constructed_depression": 12,
+      "nonfroth_constructed_subaquatic_chamber": 35,
+      "nonfroth_constructed_leaf": 13,
+      "foam_floating": 50,
+      "foam_container": 4,
+      "foam_depression": 18,
+      "foam_leaf_branch": 93,
+      "foam_burrow": 32,
+      "foam_ground": 23,
+      "foam_insect_mound": 1,
+      "foam_constructed_leaf": 8,
+      "bubble_floating": 2
+    },
+    "n_species_multistate": 51,
+    "n_permutations_per_null": 499,
+    "primary": "200km, family+range-size strata, all >=5 trait-known species, block-balanced architecture richness; beta high-taxonomic-turnover secondary; 100km and coverage strata sensitivity",
+    "scales": {
+      "100": {
+        "n_cells": 3556,
+        "n_blocks": 30,
+        "median_trait_coverage": 0.21739130434782608,
+        "coverage_cells": {
+          "all": 3556,
+          "coverage50": 317,
+          "coverage75": 36
+        },
+        "hotspots": {
+          "all": {
+            "n_cells": 3556,
+            "known_species_hotspot_threshold": 19,
+            "structure_richness_hotspot_threshold": 4,
+            "species_hotspots": 367,
+            "structure_richness_hotspots": 1059,
+            "shared_hotspots": 230,
+            "jaccard_richness": 0.19230769230769232,
+            "effective_states_hotspots": 385,
+            "shared_species_effective_hotspots": 11,
+            "jaccard_effective": 0.014844804318488529,
+            "rho_richness_vs_structure": 0.5323136881731265,
+            "rho_richness_vs_effective": 0.2575112458780362
+          },
+          "coverage50": {
+            "n_cells": 317,
+            "known_species_hotspot_threshold": 47,
+            "structure_richness_hotspot_threshold": 7,
+            "species_hotspots": 33,
+            "structure_richness_hotspots": 41,
+            "shared_hotspots": 30,
+            "jaccard_richness": 0.6818181818181818,
+            "effective_states_hotspots": 32,
+            "shared_species_effective_hotspots": 5,
+            "jaccard_effective": 0.08333333333333333,
+            "rho_richness_vs_structure": 0.6576980017525044,
+            "rho_richness_vs_effective": 0.08970626536595985
+          },
+          "coverage75": {
+            "n_cells": 36,
+            "known_species_hotspot_threshold": 21.5,
+            "structure_richness_hotspot_threshold": 1,
+            "species_hotspots": 4,
+            "structure_richness_hotspots": 19,
+            "shared_hotspots": 2,
+            "jaccard_richness": 0.09523809523809523,
+            "effective_states_hotspots": 5,
+            "shared_species_effective_hotspots": 0,
+            "jaccard_effective": 0,
+            "rho_richness_vs_structure": -0.22262854074330826,
+            "rho_richness_vs_effective": -0.4545677080385129
+          }
+        },
+        "beta_descriptive": {
+          "all": {
+            "n_pairs": 6020,
+            "n_blocks": 28,
+            "mean_taxonomic_jaccard": 0.18854541097466124,
+            "mean_architecture_BC": 0.06705780767419346,
+            "block_balanced_architecture_BC": 0.07773123850618799
+          },
+          "high_tax_turnover": {
+            "n_pairs": 571,
+            "n_blocks": 21,
+            "mean_taxonomic_jaccard": 0.6119472107833602,
+            "mean_architecture_BC": 0.16567570101448112,
+            "block_balanced_architecture_BC": 0.20315709241889665
+          },
+          "equal_richness": {
+            "n_pairs": 2180,
+            "n_blocks": 27,
+            "mean_taxonomic_jaccard": 0.05182475482933811,
+            "mean_architecture_BC": 0.0161973227379025,
+            "block_balanced_architecture_BC": 0.02220398807938947
+          }
+        },
+        "null_models": {
+          "global": {
+            "n_permutations": 499,
+            "n_strata": 1,
+            "species_in_non_singleton_strata": 1698,
+            "species_in_trait_variable_strata": 1698,
+            "block_balanced_statistics": [
+              {
+                "metric": "all_architecture_richness",
+                "observed": 2.12523528857267,
+                "null_mean": 1.8488948890871169,
+                "delta": 0.27634039948555333,
+                "null_interval_95": [
+                  1.4886753976443514,
+                  2.254505885749858
+                ],
+                "p_lower": 0.914,
+                "p_upper": 0.088
+              },
+              {
+                "metric": "all_effective_states",
+                "observed": 2.1378704517344542,
+                "null_mean": 1.7463589004285884,
+                "delta": 0.3915115513058658,
+                "null_interval_95": [
+                  1.524231073826809,
+                  1.9990174391905944
+                ],
+                "p_lower": 0.996,
+                "p_upper": 0.006
+              },
+              {
+                "metric": "all_constructed_fraction",
+                "observed": 0.467544994647201,
+                "null_mean": 0.24889965095687616,
+                "delta": 0.21864534369032484,
+                "null_interval_95": [
+                  0.18584602969952044,
+                  0.31116045943929665
+                ],
+                "p_lower": 1,
+                "p_upper": 0.002
+              },
+              {
+                "metric": "coverage50_architecture_richness",
+                "observed": 2.3842278357223776,
+                "null_mean": 2.2976544130780625,
+                "delta": 0.08657342264431511,
+                "null_interval_95": [
+                  1.8318499639452308,
+                  2.818755384086357
+                ],
+                "p_lower": 0.654,
+                "p_upper": 0.348
+              },
+              {
+                "metric": "coverage50_effective_states",
+                "observed": 2.0748542014908526,
+                "null_mean": 1.7512116497758705,
+                "delta": 0.32364255171498213,
+                "null_interval_95": [
+                  1.5105974977426506,
+                  2.048317697809791
+                ],
+                "p_lower": 0.988,
+                "p_upper": 0.014
+              },
+              {
+                "metric": "coverage50_constructed_fraction",
+                "observed": 0.41741530349703837,
+                "null_mean": 0.2501477338639044,
+                "delta": 0.167267569633134,
+                "null_interval_95": [
+                  0.18060443812594468,
+                  0.3246489944325674
+                ],
+                "p_lower": 1,
+                "p_upper": 0.002
+              },
+              {
+                "metric": "coverage75_architecture_richness",
+                "observed": 1.1153846153846154,
+                "null_mean": 1.9273547094188377,
+                "delta": -0.8119700940342223,
+                "null_interval_95": [
+                  1.0929487179487178,
+                  2.8766025641025643
+                ],
+                "p_lower": 0.032,
+                "p_upper": 0.97
+              },
+              {
+                "metric": "coverage75_effective_states",
+                "observed": 1.5983084614813314,
+                "null_mean": 1.7578040318817885,
+                "delta": -0.15949557040045703,
+                "null_interval_95": [
+                  1.31934313328052,
+                  2.420447041583126
+                ],
+                "p_lower": 0.322,
+                "p_upper": 0.68
+              },
+              {
+                "metric": "coverage75_constructed_fraction",
+                "observed": 0.22265975502049773,
+                "null_mean": 0.25037241597713866,
+                "delta": -0.027712660956640933,
+                "null_interval_95": [
+                  0.1156964635605717,
+                  0.4024516814135378
+                ],
+                "p_lower": 0.366,
+                "p_upper": 0.636
+              },
+              {
+                "metric": "beta_all",
+                "observed": 0.07773123850618799,
+                "null_mean": 0.0686730762508809,
+                "delta": 0.00905816225530709,
+                "null_interval_95": [
+                  0.0586804898680886,
+                  0.0797504634543269
+                ],
+                "p_lower": 0.96,
+                "p_upper": 0.042
+              },
+              {
+                "metric": "beta_high_tax_turnover",
+                "observed": 0.20315709241889665,
+                "null_mean": 0.15860414067848788,
+                "delta": 0.04455295174040877,
+                "null_interval_95": [
+                  0.1365135276331452,
+                  0.18372715035898698
+                ],
+                "p_lower": 1,
+                "p_upper": 0.002
+              },
+              {
+                "metric": "beta_equal_richness",
+                "observed": 0.02220398807938947,
+                "null_mean": 0.024049439290797163,
+                "delta": -0.0018454512114076914,
+                "null_interval_95": [
+                  0.016542493055024806,
+                  0.03211279784368627
+                ],
+                "p_lower": 0.404,
+                "p_upper": 0.598
+              }
+            ],
+            "local_excess_richness": 2108,
+            "local_deficit_richness": 1448,
+            "local_richness_tail_high_count": 93,
+            "local_richness_tail_low_count": 31
+          },
+          "family": {
+            "n_permutations": 499,
+            "n_strata": 45,
+            "species_in_non_singleton_strata": 1693,
+            "species_in_trait_variable_strata": 1122,
+            "block_balanced_statistics": [
+              {
+                "metric": "all_architecture_richness",
+                "observed": 2.12523528857267,
+                "null_mean": 2.080708341211577,
+                "delta": 0.04452694736109297,
+                "null_interval_95": [
+                  1.7809585481495882,
+                  2.4442528480758106
+                ],
+                "p_lower": 0.616,
+                "p_upper": 0.386
+              },
+              {
+                "metric": "all_effective_states",
+                "observed": 2.1378704517344542,
+                "null_mean": 2.1875686635387597,
+                "delta": -0.04969821180430545,
+                "null_interval_95": [
+                  2.0294875482525363,
+                  2.3657402914056656
+                ],
+                "p_lower": 0.308,
+                "p_upper": 0.694
+              },
+              {
+                "metric": "all_constructed_fraction",
+                "observed": 0.467544994647201,
+                "null_mean": 0.4209788172074893,
+                "delta": 0.0465661774397117,
+                "null_interval_95": [
+                  0.3795694910784238,
+                  0.46156906447103097
+                ],
+                "p_lower": 0.99,
+                "p_upper": 0.012
+              },
+              {
+                "metric": "coverage50_architecture_richness",
+                "observed": 2.3842278357223776,
+                "null_mean": 2.339773125042237,
+                "delta": 0.04445471068014051,
+                "null_interval_95": [
+                  1.915113568358267,
+                  2.787221147808713
+                ],
+                "p_lower": 0.606,
+                "p_upper": 0.396
+              },
+              {
+                "metric": "coverage50_effective_states",
+                "observed": 2.0748542014908526,
+                "null_mean": 2.088336689903514,
+                "delta": -0.013482488412661198,
+                "null_interval_95": [
+                  1.8489719378660237,
+                  2.321815747426547
+                ],
+                "p_lower": 0.454,
+                "p_upper": 0.548
+              },
+              {
+                "metric": "coverage50_constructed_fraction",
+                "observed": 0.41741530349703837,
+                "null_mean": 0.38734141186575793,
+                "delta": 0.030073891631280436,
+                "null_interval_95": [
+                  0.32850967080776333,
+                  0.4427073838188471
+                ],
+                "p_lower": 0.85,
+                "p_upper": 0.152
+              },
+              {
+                "metric": "coverage75_architecture_richness",
+                "observed": 1.1153846153846154,
+                "null_mean": 1.2681902266070604,
+                "delta": -0.15280561122244496,
+                "null_interval_95": [
+                  0.8426282051282052,
+                  1.930769230769231
+                ],
+                "p_lower": 0.37,
+                "p_upper": 0.652
+              },
+              {
+                "metric": "coverage75_effective_states",
+                "observed": 1.5983084614813314,
+                "null_mean": 1.6242446995288258,
+                "delta": -0.025936238047494342,
+                "null_interval_95": [
+                  1.4296937738480615,
+                  1.7619157713835525
+                ],
+                "p_lower": 0.32,
+                "p_upper": 0.696
+              },
+              {
+                "metric": "coverage75_constructed_fraction",
+                "observed": 0.22265975502049773,
+                "null_mean": 0.21422872373960755,
+                "delta": 0.008431031280890178,
+                "null_interval_95": [
+                  0.16131962400344754,
+                  0.24494361847303023
+                ],
+                "p_lower": 0.668,
+                "p_upper": 0.366
+              },
+              {
+                "metric": "beta_all",
+                "observed": 0.07773123850618799,
+                "null_mean": 0.07945737808046625,
+                "delta": -0.0017261395742782654,
+                "null_interval_95": [
+                  0.0721964034451078,
+                  0.08610751240701674
+                ],
+                "p_lower": 0.316,
+                "p_upper": 0.686
+              },
+              {
+                "metric": "beta_high_tax_turnover",
+                "observed": 0.20315709241889665,
+                "null_mean": 0.174885150619004,
+                "delta": 0.028271941799892647,
+                "null_interval_95": [
+                  0.15523324394883106,
+                  0.19548105581032413
+                ],
+                "p_lower": 0.998,
+                "p_upper": 0.004
+              },
+              {
+                "metric": "beta_equal_richness",
+                "observed": 0.02220398807938947,
+                "null_mean": 0.02623378279318551,
+                "delta": -0.004029794713796039,
+                "null_interval_95": [
+                  0.019356690194859583,
+                  0.03285905857365122
+                ],
+                "p_lower": 0.214,
+                "p_upper": 0.788
+              }
+            ],
+            "local_excess_richness": 1441,
+            "local_deficit_richness": 1981,
+            "local_richness_tail_high_count": 227,
+            "local_richness_tail_low_count": 2
+          },
+          "family_range": {
+            "n_permutations": 499,
+            "n_strata": 121,
+            "species_in_non_singleton_strata": 1673,
+            "species_in_trait_variable_strata": 846,
+            "block_balanced_statistics": [
+              {
+                "metric": "all_architecture_richness",
+                "observed": 2.12523528857267,
+                "null_mean": 2.3067976829267995,
+                "delta": -0.18156239435412935,
+                "null_interval_95": [
+                  2.1373252013041237,
+                  2.4796359481692796
+                ],
+                "p_lower": 0.016,
+                "p_upper": 0.986
+              },
+              {
+                "metric": "all_effective_states",
+                "observed": 2.1378704517344542,
+                "null_mean": 2.31118387574773,
+                "delta": -0.17331342401327587,
+                "null_interval_95": [
+                  2.2034137883725453,
+                  2.4204107941675375
+                ],
+                "p_lower": 0.002,
+                "p_upper": 1
+              },
+              {
+                "metric": "all_constructed_fraction",
+                "observed": 0.467544994647201,
+                "null_mean": 0.4653518063774222,
+                "delta": 0.002193188269778823,
+                "null_interval_95": [
+                  0.43987643879606336,
+                  0.4902243587586817
+                ],
+                "p_lower": 0.584,
+                "p_upper": 0.418
+              },
+              {
+                "metric": "coverage50_architecture_richness",
+                "observed": 2.3842278357223776,
+                "null_mean": 2.655855935890732,
+                "delta": -0.27162810016835426,
+                "null_interval_95": [
+                  2.2962314344479537,
+                  3.0003945774950087
+                ],
+                "p_lower": 0.08,
+                "p_upper": 0.922
+              },
+              {
+                "metric": "coverage50_effective_states",
+                "observed": 2.0748542014908526,
+                "null_mean": 2.2631409429306872,
+                "delta": -0.1882867414398346,
+                "null_interval_95": [
+                  2.0452739722909334,
+                  2.4594838801228383
+                ],
+                "p_lower": 0.04,
+                "p_upper": 0.962
+              },
+              {
+                "metric": "coverage50_constructed_fraction",
+                "observed": 0.41741530349703837,
+                "null_mean": 0.41992150743884005,
+                "delta": -0.002506203941801677,
+                "null_interval_95": [
+                  0.3744741775033315,
+                  0.46043768590684553
+                ],
+                "p_lower": 0.448,
+                "p_upper": 0.554
+              },
+              {
+                "metric": "coverage75_architecture_richness",
+                "observed": 1.1153846153846154,
+                "null_mean": 1.255575253070243,
+                "delta": -0.14019063768562767,
+                "null_interval_95": [
+                  0.9166666666666666,
+                  1.6987179487179487
+                ],
+                "p_lower": 0.328,
+                "p_upper": 0.716
+              },
+              {
+                "metric": "coverage75_effective_states",
+                "observed": 1.5983084614813314,
+                "null_mean": 1.6114731231901136,
+                "delta": -0.013164661708782166,
+                "null_interval_95": [
+                  1.4444982633828662,
+                  1.678744912625119
+                ],
+                "p_lower": 0.368,
+                "p_upper": 0.662
+              },
+              {
+                "metric": "coverage75_constructed_fraction",
+                "observed": 0.22265975502049773,
+                "null_mean": 0.21305944679157993,
+                "delta": 0.009600308228917803,
+                "null_interval_95": [
+                  0.16299603174603175,
+                  0.2259322178517841
+                ],
+                "p_lower": 0.888,
+                "p_upper": 0.232
+              },
+              {
+                "metric": "beta_all",
+                "observed": 0.07773123850618799,
+                "null_mean": 0.0853657325475606,
+                "delta": -0.007634494041372605,
+                "null_interval_95": [
+                  0.07960641703201773,
+                  0.09213983463982191
+                ],
+                "p_lower": 0.01,
+                "p_upper": 0.992
+              },
+              {
+                "metric": "beta_high_tax_turnover",
+                "observed": 0.20315709241889665,
+                "null_mean": 0.19697897613824253,
+                "delta": 0.006178116280654122,
+                "null_interval_95": [
+                  0.17914091541953797,
+                  0.21864008298779386
+                ],
+                "p_lower": 0.73,
+                "p_upper": 0.272
+              },
+              {
+                "metric": "beta_equal_richness",
+                "observed": 0.02220398807938947,
+                "null_mean": 0.026810512700041703,
+                "delta": -0.004606524620652232,
+                "null_interval_95": [
+                  0.020903268144805566,
+                  0.03375263477339065
+                ],
+                "p_lower": 0.104,
+                "p_upper": 0.898
+              }
+            ],
+            "local_excess_richness": 1177,
+            "local_deficit_richness": 1954,
+            "local_richness_tail_high_count": 81,
+            "local_richness_tail_low_count": 5
+          }
+        },
+        "n_structure_classes_present": 13,
+        "max_structure_richness": 10,
+        "n_cells_with_any_construction": 3228
+      },
+      "200": {
+        "n_cells": 1135,
+        "n_blocks": 32,
+        "median_trait_coverage": 0.21875,
+        "coverage_cells": {
+          "all": 1135,
+          "coverage50": 95,
+          "coverage75": 18
+        },
+        "hotspots": {
+          "all": {
+            "n_cells": 1135,
+            "known_species_hotspot_threshold": 23,
+            "structure_richness_hotspot_threshold": 4,
+            "species_hotspots": 115,
+            "structure_richness_hotspots": 371,
+            "shared_hotspots": 71,
+            "jaccard_richness": 0.1710843373493976,
+            "effective_states_hotspots": 114,
+            "shared_species_effective_hotspots": 1,
+            "jaccard_effective": 0.0043859649122807015,
+            "rho_richness_vs_structure": 0.4906416807540316,
+            "rho_richness_vs_effective": 0.16254749622945114
+          },
+          "coverage50": {
+            "n_cells": 95,
+            "known_species_hotspot_threshold": 66.20000000000002,
+            "structure_richness_hotspot_threshold": 8,
+            "species_hotspots": 10,
+            "structure_richness_hotspots": 11,
+            "shared_hotspots": 8,
+            "jaccard_richness": 0.6153846153846154,
+            "effective_states_hotspots": 10,
+            "shared_species_effective_hotspots": 0,
+            "jaccard_effective": 0,
+            "rho_richness_vs_structure": 0.5656472135603727,
+            "rho_richness_vs_effective": 0.07995817132706845
+          }
+        },
+        "beta_descriptive": {
+          "all": {
+            "n_pairs": 1724,
+            "n_blocks": 28,
+            "mean_taxonomic_jaccard": 0.3017373440581903,
+            "mean_architecture_BC": 0.09143830424360441,
+            "block_balanced_architecture_BC": 0.10592482945067945
+          },
+          "high_tax_turnover": {
+            "n_pairs": 381,
+            "n_blocks": 25,
+            "mean_taxonomic_jaccard": 0.6339169704348688,
+            "mean_architecture_BC": 0.1535743598523375,
+            "block_balanced_architecture_BC": 0.17940564161551883
+          },
+          "equal_richness": {
+            "n_pairs": 407,
+            "n_blocks": 26,
+            "mean_taxonomic_jaccard": 0.10337522045586497,
+            "mean_architecture_BC": 0.030233359039122276,
+            "block_balanced_architecture_BC": 0.04828437964886489
+          }
+        },
+        "null_models": {
+          "global": {
+            "n_permutations": 499,
+            "n_strata": 1,
+            "species_in_non_singleton_strata": 1698,
+            "species_in_trait_variable_strata": 1698,
+            "block_balanced_statistics": [
+              {
+                "metric": "all_architecture_richness",
+                "observed": 2.197082146812818,
+                "null_mean": 2.1029441271987794,
+                "delta": 0.09413801961403845,
+                "null_interval_95": [
+                  1.7131919031203606,
+                  2.5080615173766025
+                ],
+                "p_lower": 0.674,
+                "p_upper": 0.328
+              },
+              {
+                "metric": "all_effective_states",
+                "observed": 2.133573153715482,
+                "null_mean": 1.7518128291097474,
+                "delta": 0.3817603246057344,
+                "null_interval_95": [
+                  1.5462085735086022,
+                  2.0076672801265456
+                ],
+                "p_lower": 0.998,
+                "p_upper": 0.004
+              },
+              {
+                "metric": "all_constructed_fraction",
+                "observed": 0.452896403144619,
+                "null_mean": 0.2486027705755033,
+                "delta": 0.20429363256911567,
+                "null_interval_95": [
+                  0.19296320603979428,
+                  0.3139477104865245
+                ],
+                "p_lower": 1,
+                "p_upper": 0.002
+              },
+              {
+                "metric": "coverage50_architecture_richness",
+                "observed": 2.400147885241053,
+                "null_mean": 2.8024228976537318,
+                "delta": -0.4022750124126788,
+                "null_interval_95": [
+                  2.23413339248743,
+                  3.389449990140984
+                ],
+                "p_lower": 0.09,
+                "p_upper": 0.912
+              },
+              {
+                "metric": "coverage50_effective_states",
+                "observed": 2.055130882673322,
+                "null_mean": 1.754399119588198,
+                "delta": 0.30073176308512406,
+                "null_interval_95": [
+                  1.5051149898185177,
+                  2.060066524870764
+                ],
+                "p_lower": 0.974,
+                "p_upper": 0.028
+              },
+              {
+                "metric": "coverage50_constructed_fraction",
+                "observed": 0.38611551188600973,
+                "null_mean": 0.24854562773022146,
+                "delta": 0.13756988415578827,
+                "null_interval_95": [
+                  0.18197148168295024,
+                  0.3263225499827188
+                ],
+                "p_lower": 1,
+                "p_upper": 0.002
+              },
+              {
+                "metric": "coverage75_architecture_richness",
+                "observed": 0.6666666666666666,
+                "null_mean": 2.4360387441549767,
+                "delta": -1.7693720774883102,
+                "null_interval_95": [
+                  1.75,
+                  3.291666666666667
+                ],
+                "p_lower": 0.002,
+                "p_upper": 1
+              },
+              {
+                "metric": "coverage75_effective_states",
+                "observed": 1.4092698714620109,
+                "null_mean": 1.755923618893732,
+                "delta": -0.34665374743172106,
+                "null_interval_95": [
+                  1.3909027416272797,
+                  2.327099421753019
+                ],
+                "p_lower": 0.046,
+                "p_upper": 0.956
+              },
+              {
+                "metric": "coverage75_constructed_fraction",
+                "observed": 0.17386151430269076,
+                "null_mean": 0.25086578835657375,
+                "delta": -0.07700427405388299,
+                "null_interval_95": [
+                  0.13985356573819235,
+                  0.3817524637793043
+                ],
+                "p_lower": 0.136,
+                "p_upper": 0.866
+              },
+              {
+                "metric": "beta_all",
+                "observed": 0.10592482945067945,
+                "null_mean": 0.08811850819571797,
+                "delta": 0.017806321254961482,
+                "null_interval_95": [
+                  0.07566724702221318,
+                  0.10081740935215089
+                ],
+                "p_lower": 0.994,
+                "p_upper": 0.008
+              },
+              {
+                "metric": "beta_high_tax_turnover",
+                "observed": 0.17940564161551883,
+                "null_mean": 0.15025660742594232,
+                "delta": 0.02914903418957651,
+                "null_interval_95": [
+                  0.12882709716264473,
+                  0.17293746836682164
+                ],
+                "p_lower": 0.992,
+                "p_upper": 0.01
+              },
+              {
+                "metric": "beta_equal_richness",
+                "observed": 0.04828437964886489,
+                "null_mean": 0.042167171498550364,
+                "delta": 0.006117208150314524,
+                "null_interval_95": [
+                  0.02970875192952534,
+                  0.05590525837267617
+                ],
+                "p_lower": 0.818,
+                "p_upper": 0.184
+              }
+            ],
+            "local_excess_richness": 623,
+            "local_deficit_richness": 512,
+            "local_richness_tail_high_count": 10,
+            "local_richness_tail_low_count": 30
+          },
+          "family": {
+            "n_permutations": 499,
+            "n_strata": 45,
+            "species_in_non_singleton_strata": 1693,
+            "species_in_trait_variable_strata": 1122,
+            "block_balanced_statistics": [
+              {
+                "metric": "all_architecture_richness",
+                "observed": 2.197082146812818,
+                "null_mean": 2.180908932088819,
+                "delta": 0.016173214723998797,
+                "null_interval_95": [
+                  1.917426325199389,
+                  2.475370988527002
+                ],
+                "p_lower": 0.558,
+                "p_upper": 0.444
+              },
+              {
+                "metric": "all_effective_states",
+                "observed": 2.133573153715482,
+                "null_mean": 2.179352173005252,
+                "delta": -0.04577901928977024,
+                "null_interval_95": [
+                  2.040802597709645,
+                  2.3246502052759266
+                ],
+                "p_lower": 0.288,
+                "p_upper": 0.714
+              },
+              {
+                "metric": "all_constructed_fraction",
+                "observed": 0.452896403144619,
+                "null_mean": 0.41285854334537075,
+                "delta": 0.04003785979924823,
+                "null_interval_95": [
+                  0.375018345039443,
+                  0.44795380408886465
+                ],
+                "p_lower": 0.988,
+                "p_upper": 0.014
+              },
+              {
+                "metric": "coverage50_architecture_richness",
+                "observed": 2.400147885241053,
+                "null_mean": 2.6106560898589053,
+                "delta": -0.21050820461785236,
+                "null_interval_95": [
+                  2.17569801833777,
+                  3.1096583850931676
+                ],
+                "p_lower": 0.196,
+                "p_upper": 0.806
+              },
+              {
+                "metric": "coverage50_effective_states",
+                "observed": 2.055130882673322,
+                "null_mean": 2.0854435320054834,
+                "delta": -0.030312649332161268,
+                "null_interval_95": [
+                  1.8806018414932184,
+                  2.2676771468644756
+                ],
+                "p_lower": 0.362,
+                "p_upper": 0.64
+              },
+              {
+                "metric": "coverage50_constructed_fraction",
+                "observed": 0.38611551188600973,
+                "null_mean": 0.3691796688697169,
+                "delta": 0.016935843016292806,
+                "null_interval_95": [
+                  0.32123891618000383,
+                  0.4170941605797038
+                ],
+                "p_lower": 0.762,
+                "p_upper": 0.24
+              },
+              {
+                "metric": "coverage75_architecture_richness",
+                "observed": 0.6666666666666666,
+                "null_mean": 0.9057281229124917,
+                "delta": -0.2390614562458251,
+                "null_interval_95": [
+                  0.5,
+                  1.75
+                ],
+                "p_lower": 0.4,
+                "p_upper": 0.66
+              },
+              {
+                "metric": "coverage75_effective_states",
+                "observed": 1.4092698714620109,
+                "null_mean": 1.4300610445347215,
+                "delta": -0.02079117307271061,
+                "null_interval_95": [
+                  1.1928942970119438,
+                  1.551815754862619
+                ],
+                "p_lower": 0.358,
+                "p_upper": 0.682
+              },
+              {
+                "metric": "coverage75_constructed_fraction",
+                "observed": 0.17386151430269076,
+                "null_mean": 0.15703869860933992,
+                "delta": 0.01682281569335084,
+                "null_interval_95": [
+                  0.08343253968253968,
+                  0.17963789682539683
+                ],
+                "p_lower": 0.762,
+                "p_upper": 0.312
+              },
+              {
+                "metric": "beta_all",
+                "observed": 0.10592482945067945,
+                "null_mean": 0.09816557665902667,
+                "delta": 0.007759252791652779,
+                "null_interval_95": [
+                  0.08782823213825543,
+                  0.10825081929368534
+                ],
+                "p_lower": 0.938,
+                "p_upper": 0.064
+              },
+              {
+                "metric": "beta_high_tax_turnover",
+                "observed": 0.17940564161551883,
+                "null_mean": 0.16991046724522527,
+                "delta": 0.009495174370293569,
+                "null_interval_95": [
+                  0.15114029058000758,
+                  0.1891096407966871
+                ],
+                "p_lower": 0.832,
+                "p_upper": 0.17
+              },
+              {
+                "metric": "beta_equal_richness",
+                "observed": 0.04828437964886489,
+                "null_mean": 0.04760005557127468,
+                "delta": 0.0006843240775902051,
+                "null_interval_95": [
+                  0.0374305218668944,
+                  0.05706345395472128
+                ],
+                "p_lower": 0.542,
+                "p_upper": 0.46
+              }
+            ],
+            "local_excess_richness": 476,
+            "local_deficit_richness": 614,
+            "local_richness_tail_high_count": 115,
+            "local_richness_tail_low_count": 7
+          },
+          "family_range": {
+            "n_permutations": 499,
+            "n_strata": 121,
+            "species_in_non_singleton_strata": 1673,
+            "species_in_trait_variable_strata": 846,
+            "block_balanced_statistics": [
+              {
+                "metric": "all_architecture_richness",
+                "observed": 2.197082146812818,
+                "null_mean": 2.4041159127968545,
+                "delta": -0.20703376598403667,
+                "null_interval_95": [
+                  2.241525069314857,
+                  2.5668881583793923
+                ],
+                "p_lower": 0.004,
+                "p_upper": 0.998
+              },
+              {
+                "metric": "all_effective_states",
+                "observed": 2.133573153715482,
+                "null_mean": 2.2906961941846333,
+                "delta": -0.1571230404691515,
+                "null_interval_95": [
+                  2.1849500215869266,
+                  2.3866029758649527
+                ],
+                "p_lower": 0.002,
+                "p_upper": 1
+              },
+              {
+                "metric": "all_constructed_fraction",
+                "observed": 0.452896403144619,
+                "null_mean": 0.45268257766323916,
+                "delta": 0.0002138254813798257,
+                "null_interval_95": [
+                  0.43201909774089586,
+                  0.4748913714679291
+                ],
+                "p_lower": 0.526,
+                "p_upper": 0.476
+              },
+              {
+                "metric": "coverage50_architecture_richness",
+                "observed": 2.400147885241053,
+                "null_mean": 2.908399654480014,
+                "delta": -0.508251769238961,
+                "null_interval_95": [
+                  2.4755599921127875,
+                  3.3588286256531594
+                ],
+                "p_lower": 0.016,
+                "p_upper": 0.986
+              },
+              {
+                "metric": "coverage50_effective_states",
+                "observed": 2.055130882673322,
+                "null_mean": 2.225092753860568,
+                "delta": -0.1699618711872457,
+                "null_interval_95": [
+                  2.041400391296113,
+                  2.4220670597338936
+                ],
+                "p_lower": 0.038,
+                "p_upper": 0.964
+              },
+              {
+                "metric": "coverage50_constructed_fraction",
+                "observed": 0.38611551188600973,
+                "null_mean": 0.39934752932904144,
+                "delta": -0.013232017443031707,
+                "null_interval_95": [
+                  0.35793162297901454,
+                  0.4399615591138172
+                ],
+                "p_lower": 0.262,
+                "p_upper": 0.74
+              },
+              {
+                "metric": "coverage75_architecture_richness",
+                "observed": 0.6666666666666666,
+                "null_mean": 0.8942885771543087,
+                "delta": -0.22762191048764202,
+                "null_interval_95": [
+                  0.5,
+                  1.6062500000000004
+                ],
+                "p_lower": 0.384,
+                "p_upper": 0.684
+              },
+              {
+                "metric": "coverage75_effective_states",
+                "observed": 1.4092698714620109,
+                "null_mean": 1.444242575962739,
+                "delta": -0.0349727045007282,
+                "null_interval_95": [
+                  1.1928942970119438,
+                  1.5487164845124326
+                ],
+                "p_lower": 0.334,
+                "p_upper": 0.714
+              },
+              {
+                "metric": "coverage75_constructed_fraction",
+                "observed": 0.17386151430269076,
+                "null_mean": 0.164105068531937,
+                "delta": 0.009756445770753769,
+                "null_interval_95": [
+                  0.08343253968253968,
+                  0.18105397462015108
+                ],
+                "p_lower": 0.714,
+                "p_upper": 0.41
+              },
+              {
+                "metric": "beta_all",
+                "observed": 0.10592482945067945,
+                "null_mean": 0.10896632401691524,
+                "delta": -0.003041494566235786,
+                "null_interval_95": [
+                  0.10223760316368456,
+                  0.11575610519839814
+                ],
+                "p_lower": 0.206,
+                "p_upper": 0.796
+              },
+              {
+                "metric": "beta_high_tax_turnover",
+                "observed": 0.17940564161551883,
+                "null_mean": 0.19151907806069934,
+                "delta": -0.012113436445180509,
+                "null_interval_95": [
+                  0.1721020073802558,
+                  0.21067878974120383
+                ],
+                "p_lower": 0.114,
+                "p_upper": 0.888
+              },
+              {
+                "metric": "beta_equal_richness",
+                "observed": 0.04828437964886489,
+                "null_mean": 0.05158648402776654,
+                "delta": -0.0033021043789016533,
+                "null_interval_95": [
+                  0.04384994358707311,
+                  0.05875586808726767
+                ],
+                "p_lower": 0.186,
+                "p_upper": 0.816
+              }
+            ],
+            "local_excess_richness": 377,
+            "local_deficit_richness": 628,
+            "local_richness_tail_high_count": 7,
+            "local_richness_tail_low_count": 9
+          }
+        },
+        "n_structure_classes_present": 13,
+        "max_structure_richness": 10,
+        "n_cells_with_any_construction": 1032
+      }
+    },
+    "limits": [
+      "Historical exact-name matched species are not all amphibians; uneven trait coverage and IUCN 2017 range maps.",
+      "Architectural states are analyst-derived categorical potential, not abundance, physical area, persistence, optical traits or documented receiver use. Unknown modes not assumed absent; no-construction category means no documented external construction in source modes.",
+      "Whole species portfolio shuffled; fixed species occupancy, known richness, range geometry and family composition in family null; family+range order-of-magnitude bins also conserve approximate occupancy distribution, not phylogenetic covariance or climate niches.",
+      "Spatial nulls are tests against specified label-exchangeability assumptions, not causal tests. Equal coarse block weighting and high-coverage subset reduce but do not eliminate bias. Grid pair dependence preserved in null via fixed occupancy.",
+      "Top deciles include ties; hotspot overlap descriptive. No map cell-wise significance claim; local tails uncorrected. 100 and 200 km not independent replications.",
+      "No animal recipient distribution, actual nest counts, visual response, mating or fertilization tested."
+    ]
+  },
+  "decision": "Primary 200-km family+range null shows fewer structural categories (-0.2070; lower-tail .004, two-sided doubled-tail .008), effective states also lower; mean fractional constructed portfolio weight almost identical to expectation. 100-km sensitivity same direction (lower-tail .016), >=50% coverage same direction at both scales but 100 km not beyond 95% null interval. >=75% coverage sparse and leave-one-block-out not stable. Global/family-only nulls do not show primary richness deficit. Strong-null high taxonomic turnover beta not robustly different from expectation; do not claim convergence across all regions. Observational, historical incomplete data; condition on builder status directly before attributing result to within-builder redundancy. Not a recipient-effect test."
+}
