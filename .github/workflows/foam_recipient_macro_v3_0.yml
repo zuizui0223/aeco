@@ -1,0 +1,79 @@
+name: AECO v3.0 macro recipient support and validation
+on:
+  pull_request:
+    branches: [analysis/foam-multiscale-v2.6]
+    paths:
+      - 'scripts/foam_recipient_macro_v3_0.py'
+      - '.github/workflows/foam_recipient_macro_v3_0.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl pandas numpy pyreadr pyproj xarray netCDF4
+      - uses: actions/download-artifact@v4
+        with:
+          name: aeco-seed-occurrence-v1.3
+          run-id: 45580337928
+          github-token: ${{ github.token }}
+          path: scratch/v3.0_traits
+      - run: python scripts/foam_recipient_macro_v3_0.py prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v30-frozen
+          path: results/v3.0/
+          if-no-files-found: error
+  background:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyproj
+      - uses: actions/download-artifact@v4
+        with:
+          name: v30-frozen
+          path: results/v3.0
+      - run: python scripts/foam_recipient_macro_v3_0.py collect --shard ${{ matrix.shard }} --nshards 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v30-background-${{ matrix.shard }}
+          path: results/v3.0/background_*.jsonl
+          if-no-files-found: error
+  analyze:
+    needs: [prepare,background]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyproj scikit-learn rasterio openpyxl pyreadr xarray netCDF4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v30-*
+          merge-multiple: true
+          path: results/v3.0
+      - run: python scripts/foam_recipient_macro_v3_0.py analyze
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v30-results
+          path: results/v3.0/
+          if-no-files-found: error
