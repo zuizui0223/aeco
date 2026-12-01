@@ -38,8 +38,15 @@ def domain(name,lon,lat):
 def block(lon,lat):
     return str(int(np.floor((lon+180)/30)))+"_"+str(int(np.floor((lat+90)/20)))
 def frame():
-    from global_range_v1_4 import load_traits,read_ranges,PROVENANCE
-    t=load_traits();r,_=read_ranges()
+    from global_range_v1_4 import read_ranges,PROVENANCE,names
+    frozen=Path("scratch/v3.0_traits/nunes2021_traits.csv")
+    sha=hashlib.sha256(frozen.read_bytes()).hexdigest()
+    assert sha=="dbf2eff9d9f4a476dcaef3c1a5c2f00e05859a93b14e582cde9e26630af0af43"
+    t=pd.read_csv(frozen,dtype=str,keep_default_na=False)
+    t["species"]=names(t.species_as_used);t=t.loc[~t.species.duplicated(keep=False)].copy()
+    assert len(t)==2010 and t.trait_class.str.startswith("froth_").sum()==253
+    PROVENANCE["nunes2021_frozen_normalized"]={"source_run":45580337928,"artifact_id":15006670942,"csv_sha256":sha,"original_workbook_sha256":"3ec2b6ab0d457cf6bcd4bcbabd7bf51aa2ea3f1ec898d297f1f68a46a883b964"}
+    r,_=read_ranges()
     t["strict"]=t.trait_class.eq(E)&t.froth_modes.map(lambda x:bool(x) and set(map(int,x.split(";")))<=set([44,45,51,52,53,54,55]))
     r=r[r.y.between(-86,86)].copy()
     x,y=TR.transform(r.x.to_numpy(),r.y.to_numpy());r["ix"]=np.floor(x/200000).astype(int);r["iy"]=np.floor(y/200000).astype(int)
