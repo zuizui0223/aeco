@@ -1,0 +1,40 @@
+name: AECO V3.5 rainfall pool diagnostic
+on:
+  pull_request:
+    branches: [analysis/architecture-pool-attribution-v3.4]
+    paths:
+      - 'scripts/foam_rainfall_pools_v3_5.py'
+      - '.github/workflows/foam_rainfall_pools_v3_5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rainfall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy pyproj pyreadr xarray netCDF4 openpyxl
+      - uses: actions/download-artifact@v4
+        with:
+          name: v31-biogenic-architecture
+          run-id: 46601010674
+          github-token: ${{ github.token }}
+          path: scratch/v31
+      - uses: actions/download-artifact@v4
+        with:
+          name: v34-pool-attribution
+          run-id: 46613902085
+          github-token: ${{ github.token }}
+          path: scratch/v34
+      - run: python scripts/foam_rainfall_pools_v3_5.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v35-rainfall-pools
+          path: results/v3.5/
+          if-no-files-found: error
