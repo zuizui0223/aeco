@@ -1,0 +1,9 @@
+# V4.3 verified — metadata recovered, archive size gate (2026-12-02 JST)
+
+PR #28, source 188d45abcf38616e1e2226b4264e61e302fe3eac; run 46659907892 succeeded. Artifact 15493208413 downloaded and independently inspected locally; ZIP SHA256 1a18902fe20947fb0c3cfee5ab12d6556c79f379baf107944f5e47dcf2567f3e matches GitHub API. Archive contains summary.json and biotime_amphibian_metadata.csv, no biological results.
+
+GBIF public archive metadata obtained successfully. Key 0036546-240321170329656, DOI 10.15468/dl.gv57xr, SUCCEEDED, 2,239,932 records (matches source publication), declared archive size 1,131,901,120 bytes, download URL https://api.gbif.org/v1/occurrence/download/request/0036546-240321170329656.zip. Metadata SHA256 e85478fc95ed1b00bf6c76ae3f1faf3e04b5435fa987b4e37f6c42492b56ef51. V4.3 rejected size before archive transfer (800 MB cap); access to the archive itself is NOT verified. Next use exactly the audited size as the transfer cap, without changing any quality screens or statistical gates.
+
+BioTIME public metadata recovered from https://biotime.st-andrews.ac.uk/dl_request.php?dl=metadata_csv (redirect to official downloads/biotime_v2_metadata_2025.csv). 2,545,416 bytes, published MD5 3daed71ed554888309f9f2443a847bea matches. 708 metadata rows; 14 amphibian study IDs: 305,328,341,403,646,663,673,677,679,693,755,762,772,773. Local CSV verification: 8 terrestrial, 6 freshwater. Previous selection did not extract PERMISSIONS, number of species/samples, study periods, source titles and links. Recover these public metadata fields only in the next run. No study observations acquired, no permission or licensing conclusion from metadata alone. Cite BioTIME 2.0 DOI 10.1111/geb.70003 and individual sources, follow study-specific licenses and public access terms.
+
+No new ecological hypothesis test in V4.3. The archive-size change is justified by metadata alone, not any ecological outcomes. Preserve prior V4.1 and V4.0.1 negative results.
