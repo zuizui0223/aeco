@@ -1,0 +1,38 @@
+name: AECO V4.3.1 audited GBIF archive size replay
+on:
+  pull_request:
+    branches: [analysis/architecture-voucher-archive-v4.3]
+    paths:
+      - 'scripts/architecture_voucher_replay_v4_3_1.py'
+      - '.github/workflows/architecture_voucher_replay_v4_3_1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy pyproj pyreadr xarray netCDF4 openpyxl
+      - uses: actions/download-artifact@v4
+        with:
+          name: v31-biogenic-architecture
+          run-id: 46601010674
+          github-token: ${{ github.token }}
+          path: scratch/v31
+      - run: OPENBLAS_NUM_THREADS=1 python scripts/architecture_voucher_replay_v4_3_1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v431-voucher-replay
+          path: |
+            results/v4.3.1/*.json
+            results/v4.3.1/*_draws.csv
+            results/v4.3.1/*_cell_metrics.csv
+            results/v4.3.1/biotime_study_feasibility.csv
+          if-no-files-found: error
