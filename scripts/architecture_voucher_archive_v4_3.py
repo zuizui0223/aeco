@@ -72,7 +72,7 @@ def download():
         p.unlink(missing_ok=True);audit.update(status="unrecovered",error=repr(e))
         return None,audit
 
-def filter_points(path,audit,t):
+def filter_points(path,audit,t,*,quoting=0,skip_blank_lines=True):
     family=t.set_index("species").family_as_used
     count=Counter();license_counts=Counter();datasets=set()
     parts=[];strict_parts=[]
@@ -88,7 +88,7 @@ def filter_points(path,audit,t):
         rename={v:k for k,v in actual.items()}
         with z.open(name) as f:
             for chunk in pd.read_csv(f,sep="\t",usecols=list(rename),dtype=str,
-                    keep_default_na=False,encoding="utf-8-sig",chunksize=100000):
+                    keep_default_na=False,encoding="utf-8-sig",chunksize=100000,quoting=quoting,skip_blank_lines=skip_blank_lines):
                 d=chunk.rename(columns=rename)
                 count["raw_rows"]+=len(d)
                 d["species"]=d.species.str.replace("_"," ",regex=False).str.strip().str.replace(r"\s+"," ",regex=True)
