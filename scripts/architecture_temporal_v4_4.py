@@ -70,6 +70,9 @@ def read_s3():
     mapping={k:(s,f) for k,s,f in ROWS}
     # Published text uses evangelistae; accepted spelling verified by ASW.
     mapping["p.evangelistai"]=mapping["p.evangelistae"]
+    # Explicit spellings in the immutable S3 workbook; source article/ASW checked.
+    mapping["b.albopunctatus"]=mapping["b.albopunctata"]
+    mapping["p.megacephala"]=mapping["p.megacephalus"]
     keys=[norm(x) for x in d.iloc[4:,0]]
     # Also accept exact full source names, never approximate.
     for _,s,f in ROWS:mapping[norm(s)]=(s,f)
@@ -172,7 +175,7 @@ def test(taxa,families,A,P,cats,key,seed,prevalence=False):
     s0=X[:,:,0]>0;s1=X[:,:,1]>0
     result["mean_builder_taxonomic_jaccard"]=float(((s0^s1).sum(0)/np.maximum((s0|s1).sum(0),1))[eligible].mean())
     pd.DataFrame(draws,columns=labels).to_csv(OUT/f"{key}_draws.csv",index=False)
-    pd.DataFrame({"stream_index":np.arange(1,17),"eligible":eligible,
+    pd.DataFrame({"stream_index":np.arange(1,A.shape[1]+1),"eligible":eligible,
         "known_early":nknown[:,0],"known_late":nknown[:,1],"builders_early":nb[:,0],"builders_late":nb[:,1],
         **{k:obs[:,j] for j,k in enumerate(labels)}}).to_csv(OUT/f"{key}_streams.csv",index=False)
     return result
