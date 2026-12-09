@@ -1,0 +1,5 @@
+# V4.4.2 verified — temporal unit identity stopping rule (2026-12-09 JST)
+
+PR #33, source f97d6ef0c33ec6f16fed7fbb6d080d09e1fc8ad7, run 48307498052, job 148315654331 completed successfully. Artifact 16285976900 ZIP SHA256 5ea48fcb3eea1ff6a8cecb74eff38de95657882ec3d106e32c1dfbb1dfe5f207 matches API, independently checked in the local container. summary.json SHA256 20e182a074ac741d5e0f1035e7686e62f3000f27bcd2e6c9484ec688b33028e6.
+
+Source 341 immutable SHA256 c1b81f869affcc6af9410a2686cdae46163e77b996a7984268f397c881033bc9; 1,841 records, 334 distinct sample labels; zero documented A_1–G_42 plot tokens in all 334 labels, one anonymized label shape L_L_L-L_L_-L.L_-L.L, 41 coordinate pairs and 612 label-date combinations. Documented plot identities are unresolved. No pilot ran, and no hypothesis test is negative or positive. Do not substitute 41 coordinate pairs for the 42 documented plots. Frozen stopping rule reached: pause temporal branch unless new source documentation or an author-provided plot crosswalk becomes available. Prior V4.4.1 underpowered results retained. Spatial manuscript proceeds separately.
