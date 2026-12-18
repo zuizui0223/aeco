@@ -18,7 +18,7 @@ assert h.hexdigest()==f['computed_md5']=='c205523ad64a15d5ce266ee52eaab0a9'
 with zipfile.ZipFile('glwd.zip') as z:
     (out/'members.txt').write_text('\n'.join(z.namelist()))
     for code in [12,13,20,21,6,1,3,4]:
-        name=next(n for n in z.namelist() if re.search(f'class_0?{code}_.*tif
+        name=next(n for n in z.namelist() if re.search(f'class_0?{code}_.*tif$',n,re.I) and '__MACOSX' not in n)
         print(name)
         with z.open(name) as raw, open('temp.tif','wb') as w:
             shutil.copyfileobj(raw,w)
@@ -30,19 +30,5 @@ with zipfile.ZipFile('glwd.zip') as z:
                 a=src.read(1,window=((120*j,120*j+480),(0,86400)))
                 if src.nodata is not None:a[a==src.nodata]=0
                 assert a.min()>=0 and a.max()<=350
-                result[j:j+4]=a.reshape(4,120,720,120).sum(axis=(1,3))/10
-            np.save(out/f'c{code}.npy',result)
-,n,re.I) and '__MACOSX' not in n)
-        print(name)
-        with z.open(name) as raw, open('temp.tif','wb') as w:
-            shutil.copyfileobj(raw,w)
-        with rasterio.open('temp.tif') as src:
-            print(src.bounds,src.shape,src.nodata)
-            assert np.allclose(src.bounds,[-180,-56,180,84]) and src.shape==(33600,86400)
-            result=np.zeros((280,720))
-            for j in range(0,280,4):
-                a=src.read(1,window=((120*j,120*j+480),(0,86400)))
-                if src.nodata is not None:a[a==src.nodata]=0
-                assert a.min()>=0 and a.max()<=300
                 result[j:j+4]=a.reshape(4,120,720,120).sum(axis=(1,3))/10
             np.save(out/f'c{code}.npy',result)
