@@ -1,0 +1,29 @@
+name: Local breeding and vouchers
+on:
+  pull_request:
+    branches: [analysis/architecture-displacement-v0.4]
+    paths: ['scripts/local_inputs.py','.github/workflows/local_breeding.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy scipy pyproj pyreadr xarray openpyxl
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46615284680
+          github-token: ${{ github.token }}
+          path: scratch/rain
+      - run: python scripts/local_inputs.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-inputs
+          path: results/local_inputs/*.csv
