@@ -1,0 +1,32 @@
+{
+  "status": "byte_and_row_reconciled",
+  "publisher_page": "https://salamandra-journal.org/volumes/volume-57-2021/issue-57-3/a-revised-classification-of-the-amphibian-reproductive-modes",
+  "workbook_url": "https://salamandra-journal.org/images/salamandra/supplements/2021/57-3/SAL-2021-57-3-413_S2.xlsx",
+  "historical_raw_sha256": "3ec2b6ab0d457cf6bcd4bcbabd7bf51aa2ea3f1ec898d297f1f68a46a883b964",
+  "historical_normalized_sha256": "dbf2eff9d9f4a476dcaef3c1a5c2f00e05859a93b14e582cde9e26630af0af43",
+  "final_url": "https://salamandra-journal.org/images/salamandra/supplements/2021/57-3/SAL-2021-57-3-413_S2.xlsx",
+  "bytes": 572950,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "sha256": "3ec2b6ab0d457cf6bcd4bcbabd7bf51aa2ea3f1ec898d297f1f68a46a883b964",
+  "sheets": [
+    "Table S1"
+  ],
+  "byte_identical": true,
+  "canonical_rows_match": true,
+  "actual_anura_rows": 2012,
+  "historical_anura_rows": 2012,
+  "other_groups": {
+    "AMPHIBIA": 1,
+    "Caudata": 109,
+    "Gymnophiona": 50
+  },
+  "missing_family_or_species": 0,
+  "added_rows": [],
+  "removed_rows": [],
+  "n_modes_35_or_38": 0,
+  "limits": [
+    "Canonical row agreement checks the historical transcription, not the biological accuracy or completeness of the source.",
+    "No automatic correction of historical portfolios or rerunning of ecological tests.",
+    "No raw workbook redistributed."
+  ]
+}
