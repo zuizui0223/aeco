@@ -1,0 +1,20 @@
+name: Aggregate GLWD v2
+on:
+  pull_request:
+    branches: [analysis/seasonal-sites-v0.7]
+    paths: ['scripts/glwd.py','.github/workflows/glwd.yml']
+permissions:
+  contents: read
+jobs:
+  wetlands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy rasterio requests
+      - run: python -u scripts/glwd.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glwd
+          path: results/glwd/
