@@ -75,7 +75,7 @@ def masks(lon,lat):
             for k,r in enumerate([1,5,10]):
                 weights[k]+=hav<=np.sin(r/12742)**2
     return ((row-h,row+h+1),(col-w,col+w+1)),weights/25
-cache={l:masks(*coords[l]) for l in sorted(set(map(tuple,coords[used])))}
+cache={l:masks(*l) for l in sorted(set(map(tuple,coords[used])))}
 lookup={l:np.where((coords==l).all(1))[0] for l in cache}
 areas=np.zeros((len(p),3,8))
 with zipfile.ZipFile('glwd.zip') as z:

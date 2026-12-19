@@ -48,5 +48,12 @@ jobs:
           OPENBLAS_NUM_THREADS=1 python scripts/voucher_buffers.py
       - uses: actions/upload-artifact@v4
         with:
-          name: voucher-buffers
+          name: local-areas
           path: results/buffers/
+      - run: |
+          cp -r results/buffers buffers
+          OPENBLAS_NUM_THREADS=1 python scripts/voucher_tests.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voucher-tests
+          path: results/voucher_tests/
