@@ -50,7 +50,7 @@ def estimate(d,g,t,mode):
         C=np.c_[C,np.eye(len(names))[a]+np.eye(len(names))[b]]
     x=d[t].to_numpy()*10
     r=x-C@np.linalg.lstsq(C,x,rcond=1e-10)[0]
-    assert r@r>1e-7
+    if r@r<=1e-7:raise ValueError("No residual variation")
     return r/(r@r)
 rows=[]
 weights=[]
@@ -102,7 +102,12 @@ for key in ['genus','block','none']:
         Y=D[sub[:,u.i.map(lut).values],sub[:,u.j.map(lut).values]]
         for t in ['div','coarse']:
             for mode in ['base','region','species']:
-                y=Y@estimate(u,'genus',t,mode)
+                try:
+                    y=Y@estimate(u,'genus',t,mode)
+                except ValueError as err:
+                    if str(err)!='No residual variation' or key=='none':raise
+                    checks.append(dict(key=key,omit=val,term=t,model=mode,pairs=len(u),states=len(Y),beta=np.nan,upper=np.nan))
+                    continue
                 tail=(y>=y[0]-1e-10).mean()
                 if key=='none':
                     ref=R[(R.frame=='voucher')&(R.term==t)&(R.model==mode)].iloc[0]
