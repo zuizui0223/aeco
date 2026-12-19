@@ -1,0 +1,52 @@
+name: Local wetland buffers
+on:
+  pull_request:
+    branches: [analysis/wetland-mosaic-v0.9]
+    paths: ['scripts/voucher_buffers.py','.github/workflows/voucher_buffers.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj pyreadr xarray openpyxl requests rasterio
+      - uses: actions/download-artifact@v4
+        with:
+          name: v35-rainfall-pools
+          run-id: 46615284680
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: displacement-inputs
+          run-id: 50233265901
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: local-inputs
+          run-id: 50252095505
+          github-token: ${{ github.token }}
+          path: local
+      - uses: actions/download-artifact@v4
+        with:
+          name: glwd
+          run-id: 50269033135
+          github-token: ${{ github.token }}
+          path: water
+      - run: |
+          cp inputs/species_rainfall.csv rain.csv
+          cp inputs/native_rainfall_cells.csv climate.csv
+          cp inputs/{consensus.tre,cells.csv.gz} .
+          OPENBLAS_NUM_THREADS=1 python scripts/voucher_buffers.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voucher-buffers
+          path: results/buffers/
