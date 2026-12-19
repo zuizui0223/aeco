@@ -72,7 +72,7 @@ def download():
         p.unlink(missing_ok=True);audit.update(status="unrecovered",error=repr(e))
         return None,audit
 
-def filter_points(path,audit,t,*,quoting=0,skip_blank_lines=True):
+def filter_points(path,audit,t,*,quoting=0,skip_blank_lines=True,point_sink=None):
     family=t.set_index("species").family_as_used
     count=Counter();license_counts=Counter();datasets=set()
     parts=[];strict_parts=[]
@@ -119,6 +119,8 @@ def filter_points(path,audit,t,*,quoting=0,skip_blank_lines=True):
                 license_counts.update(d.license.tolist());datasets.update(d.datasetKey.unique())
                 q=d[["species","decimalLongitude_numeric","decimalLatitude_numeric","year_numeric"]].copy()
                 q.columns=["species","Longitude","Latitude","year"]
+                if point_sink is not None:
+                    point_sink(q.assign(error=d.coordinateUncertaintyInMeters_numeric))
                 parts.append(q)
                 known=d.coordinateUncertaintyInMeters_numeric.between(0,50000)
                 strict_parts.append(q.loc[known])
