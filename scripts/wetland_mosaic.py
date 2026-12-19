@@ -86,3 +86,26 @@ for key in ['genus','block']:
             L.append(dict(key=key,omit=val,term=t,slope=estimate(u,'genus',t,'base')@u.site.values))
 pd.DataFrame(L).to_csv(out/'omissions.csv',index=False)
 print(R.query("frame=='genus'").to_string(index=False))
+
+# Post hoc checks of the voucher subset. Count distinct effective swaps.
+V=z[z.voucher]
+checks=[]
+for key in ['genus','block','none']:
+    for val in (sorted(V[key].unique()) if key!='none' else ['full']):
+        u=V[V[key]!=val] if key!='none' else V
+        members=set(u.i)|set(u.j)
+        active=[(i,j) for i,j in switches if {i,j}&{lut[s] for s in members}]
+        sub=np.tile(np.arange(len(lut)),(2**len(active),1))
+        for k,(i,j) in enumerate(active):
+            mask=(np.arange(len(sub))>>k)&1==1
+            sub[mask,i],sub[mask,j]=j,i
+        Y=D[sub[:,u.i.map(lut).values],sub[:,u.j.map(lut).values]]
+        for t in ['div','coarse']:
+            for mode in ['base','region','species']:
+                y=Y@estimate(u,'genus',t,mode)
+                tail=(y>=y[0]-1e-10).mean()
+                if key=='none':
+                    ref=R[(R.frame=='voucher')&(R.term==t)&(R.model==mode)].iloc[0]
+                    assert np.isclose(ref.matched_upper,tail) and np.isclose(ref.slope,y[0])
+                checks.append(dict(key=key,omit=val,term=t,model=mode,pairs=len(u),states=len(y),beta=y[0],upper=tail))
+pd.DataFrame(checks).to_csv(out/'voucher_checks.csv',index=False)
