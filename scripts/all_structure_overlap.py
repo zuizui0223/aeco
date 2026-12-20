@@ -1,9 +1,9 @@
 """Category-level overlap test with a fixed pool, using joint regional permutations."""
 from pathlib import Path
-source = Path(__file__).with_name('foam_mechanisms.py')
-setup = source.read_text().split('def metric(mask):')[0]
+mechanism_source = Path(__file__).with_name('foam_mechanisms.py')
+setup = mechanism_source.read_text().split('def metric(mask):')[0]
 setup = setup[:setup.index('labels2=')] + setup[setup.index('rain=t.loc'): ]
-exec(compile(setup, str(source), 'exec'))
+exec(compile(setup, str(mechanism_source), 'exec'))
 from scipy.stats import rankdata
 out = Path('results/all_structure_overlap')
 out.mkdir(parents=True, exist_ok=True)
@@ -47,8 +47,8 @@ sim=np.round(np.array(sim),12)
 obs=np.round(observed,12)
 # Sensitivity using phylogeny and seasonality restricted null (same bins as PR49).
 gp=[np.array([index[i] for i in g]) for g in G]
-prev=source.read_text()
-exec(compile(prev[prev.index('def cluster(matrix,k):'):prev.index('predict=model(set())')],str(source),'exec'))
+prev=mechanism_source.read_text()
+exec(compile(prev[prev.index('def cluster(matrix,k):'):prev.index('predict=model(set())')],str(mechanism_source),'exec'))
 features=strata(2)
 groups_cond=[]
 for g,f in zip(G,features):
