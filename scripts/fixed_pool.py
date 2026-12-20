@@ -103,6 +103,9 @@ pd.DataFrame(details,columns=['kind','name','km','block','type','loss']).to_csv(
 for k,d in r.groupby('kind'):print(k,len(d),d.nlargest(5,'loss200').to_string(index=False))
 # Same region permutation for all masks. One-sided upper tails, exploratory.
 rng=np.random.default_rng(4627)
+def score(v):
+    full=W@v.sum(1)
+    return np.r_[full,full-W@v[:,labels.index('foam_insect_mound')]]
 def contrasts(z):
     whole=score(tests['global'](z))
     return np.array([whole if key=='global' else whole-score(f(z)) for key,f in tests.items()])
@@ -115,9 +118,9 @@ for rep in range(999):
 draws=np.array(draws)
 res=[]
 for i,key in enumerate(tests):
-    for j,km in enumerate([200,100]):
+    for j,km in enumerate([200,100,200,100]):
         x=draws[:,i,j]
-        res.append([key,km,int((W[j]>0).sum()),obs[i,j],x.mean(),x.std(),(1+sum(x>=obs[i,j]-1e-10))/1000])
-p=pd.DataFrame(res,columns=['name','km','cells','observed','null_mean','sd','upper'])
+        res.append(['all' if j<2 else 'omit_mound',key,km,int((W[j%2]>0).sum()),obs[i,j],x.mean(),x.std(),(1+sum(x>=obs[i,j]-1e-10))/1000])
+p=pd.DataFrame(res,columns=['metric','name','km','cells','observed','null_mean','sd','upper'])
 print(p.to_string(index=False))
 p.to_csv(out/'tests.csv',index=False)
