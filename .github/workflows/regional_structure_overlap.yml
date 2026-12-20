@@ -1,0 +1,45 @@
+name: Spatial validation of regional structure overlap
+on:
+  pull_request:
+    branches: [analysis/all-structure-overlap-v1]
+    paths: ['scripts/regional_structure_overlap.py','.github/workflows/regional_structure_overlap.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  deletion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyproj scipy
+      - uses: actions/download-artifact@v4
+        with:
+          name: v35-rainfall-pools
+          run-id: 46615284680
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: displacement-inputs
+          run-id: 50233265901
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: v31-biogenic-architecture
+          run-id: 46601010674
+          github-token: ${{ github.token }}
+          path: inputs
+      - run: |
+          cp inputs/species_rainfall.csv rain.csv
+          cp inputs/{consensus.tre,cells.csv.gz,species_portfolios.csv,architecture_grid_*km.csv} .
+          OPENBLAS_NUM_THREADS=1 python -u scripts/regional_structure_overlap.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional_structure_overlap-results
+          path: results/regional_structure_overlap/
