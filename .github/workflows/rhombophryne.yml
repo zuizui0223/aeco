@@ -1,7 +1,7 @@
 name: Rhombophryne record audit
 on:
   pull_request:
-    branches: [analysis/lepto-rhombophryne-v1]
+    branches: [analysis/lepto-origins-v1]
     paths: ['scripts/rhombophryne.py','.github/workflows/rhombophryne.yml']
   workflow_dispatch:
 permissions:
