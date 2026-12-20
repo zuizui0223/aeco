@@ -191,3 +191,14 @@ for gs in [('Engystomops','Lithodytes'),('Leptodactylus','Rhombophryne')]:
         a=score(calc(o|frozenset(t.index[t.genus.isin(gs)]))[0])
         joint.append(dict(frame=frame,excluded='+'.join(gs),remain200=a[0],remain100=a[1]))
 pd.DataFrame(joint).to_csv(out/'joint.csv',index=False)
+
+targets=['Engystomops pustulosus','Lithodytes lineatus']
+def stratum(s):
+    i=t.index[t.species==s][0]
+    return sorted(next(g for g in groups if i in g))
+pairs=[]
+for i in stratum(targets[0]):
+    for j in stratum(targets[1]):
+        val=score(calc(uncertain|{i,j})[0])
+        pairs.append(dict(a=names[i],b=names[j],remain200=val[0],remain100=val[1]))
+pd.DataFrame(pairs).to_csv(out/'matched_pairs.csv',index=False)
