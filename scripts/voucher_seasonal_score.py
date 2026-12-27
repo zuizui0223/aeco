@@ -1,0 +1,97 @@
+"""Buffered regional test of seasonal voucher pair features, using PR52 frozen responses."""
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from scipy.stats import spearmanr
+out=Path('results/voucher_seasonal')
+d=pd.read_csv('results/regional_community_composition/region_community.csv')
+prior=pd.read_csv('results/regional_structure_overlap/region_structure.csv')
+assert d[['km','block','structure']].equals(prior[['km','block','structure']])
+assert np.allclose(d.contribution,prior.contribution)
+labels=sorted(d.structure.unique())
+t=pd.read_csv('rain.csv').query('built_n>0')
+t=t[~t.species.isin(pd.read_csv('results/fixed_pool/excluded.csv').species)]
+assert len(t)==408
+portfolio={r.species:set(r.portfolio.split(';')) for r in t.itertuples()}
+pairs=pd.read_csv(out/'pairs.csv')
+coverage=pd.read_csv(out/'coverage.csv')
+assert set(pairs.species_a)|set(pairs.species_b)<=set(portfolio)
+rows=[]
+for b in sorted(d.block.unique()):
+    q=pairs[pairs.block==b]
+    z=coverage[coverage.block==b]
+    row=dict(block=b,voucher_localities=int(z.voucher_locality_months.sum()),
+        voucher_species=int(z.voucher_species.sum()),calendar_species=int(z.calendar_species.sum()),
+        spatial_pairs=len(q),known_pairs=int(q.both_calendar.sum()),
+        seasonal_pairs=int((q.near_shared_months>0).sum()))
+    for label in labels:
+        features=dict(row,structure=label)
+        for key,sub in [('sp',q),('season',q[q.near_shared_months>0])]:
+            a=[portfolio[s] for s in sub.species_a]
+            c=[portfolio[s] for s in sub.species_b]
+            n=len(a)
+            both=sum(label in x and label in y for x,y in zip(a,c))
+            mixed=sum((label in x)!=(label in y) for x,y in zip(a,c))
+            features.update({key+'_both':both/n if n else np.nan,
+                key+'_mixed':mixed/n if n else np.nan,
+                key+'_jaccard':np.mean([len(x&y)/len(x|y) for x,y in zip(a,c)]) if n else np.nan,
+                key+'_identical':np.mean([x==y for x,y in zip(a,c)]) if n else np.nan})
+        rows.append(features)
+d=d.merge(pd.DataFrame(rows),on=['block','structure'],validate='many_to_one')
+d.to_csv(out/'region_support.csv',index=False)
+region=d[['block','voucher_localities','voucher_species','calendar_species','spatial_pairs','known_pairs','seasonal_pairs']].drop_duplicates()
+region.to_csv(out/'target_region_coverage.csv',index=False)
+print(region.to_string(index=False),flush=True)
+# Same design and inner selection as PR52, with coverage features included in each arm.
+source=Path(__file__).with_name('regional_structure_overlap.py')
+code=source.read_text()
+exec(compile(code[code.index('# Design features available'):code.index('preds=[]')],str(source),'exec'))
+prior_source=Path(__file__).with_name('regional_community_composition.py').read_text()
+exec(compile(prior_source[prior_source.index('trait_features='):prior_source.index('phycols=add_columns')],str(source),'exec'))
+base=np.r_[basecols,p,p+1,add_columns(trait_features)]
+supportcols=add_columns(['voucher_localities','voucher_species','calendar_species','spatial_pairs','known_pairs','seasonal_pairs'])
+spcols=add_columns(['sp_both','sp_mixed','sp_jaccard','sp_identical'])
+secols=add_columns(['season_both','season_mixed','season_jaccard','season_identical'])
+models=[('grid_coverage',np.r_[base,supportcols]),('spatial',np.r_[base,supportcols,spcols]),
+    ('seasonal',np.r_[base,supportcols,spcols,secols])]
+exec(compile(prior_source[prior_source.index('def fit_many'):prior_source.index('evaluation=')],str(source),'exec'))
+records=[];audit=[]
+for km in (200,100):
+    for scope in ('all','pairs'):
+        for supported in (False,True):
+            universe=np.flatnonzero((d.km==km)&((d.local_n>=2) if scope=='pairs' else True)&((d.seasonal_pairs>0) if supported else True))
+            for buffer in (0,1):
+                for b in sorted(set(blockid[universe])):
+                    tr,te=split(universe,b,buffer)
+                    enough=len(set(blockid[tr]))>=4 and sum(len(set(blockid[split(tr,k,buffer)[0]]))>=3 for k in set(blockid[tr]))>=3
+                    # Require at least two training regions with seasonal information for any seasonal prediction.
+                    train_support=len(set(blockid[tr[d.seasonal_pairs.iloc[tr].to_numpy()>0]]))
+                    if not enough or train_support<2:
+                        audit.append([km,scope,supported,buffer,b,'insufficient_training',train_support])
+                        continue
+                    audit.append([km,scope,supported,buffer,b,'scored',train_support])
+                    for model,cols in models:
+                        alpha=choose(tr,cols,buffer)
+                        v=fit(tr,te,cols,alpha)
+                        records.extend([km,scope,supported,buffer,b,d.structure.iloc[i],model,Y[i],pred,alpha] for i,pred in zip(te,v))
+pd.DataFrame(audit,columns=['km','scope','supported','buffer','block','status','train_supported_blocks']).to_csv(out/'fold_audit.csv',index=False)
+pred=pd.DataFrame(records,columns=['km','scope','supported','buffer','block','structure','model','observed','predicted','alpha'])
+pred.to_csv(out/'predictions.csv',index=False)
+rows=[]
+for key,g in pred.groupby(['km','scope','supported','buffer','block','model']):
+    y,v=g.observed.to_numpy(),g.predicted.to_numpy()
+    rho=spearmanr(y,v).statistic if len(y)>=3 and np.ptp(y)>1e-12 and np.ptp(v)>1e-12 else np.nan
+    rows.append([*key,len(y),np.mean((y-v)**2),np.mean(abs(y-v)),rho])
+fold=pd.DataFrame(rows,columns=['km','scope','supported','buffer','block','model','n','mse','mae','rho'])
+fold.to_csv(out/'folds.csv',index=False)
+summary=[]
+for key,g in fold.groupby(['km','scope','supported','buffer']):
+    a=g.pivot(index='block',columns='model',values='mse')
+    b=g.pivot(index='block',columns='model',values='mae')
+    c=g.pivot(index='block',columns='model',values='rho')
+    for name in ('grid_coverage','spatial'):
+        diff=a[name]-a.seasonal
+        r=(c.seasonal-c[name]).dropna()
+        summary.append([*key,name,len(a),np.sqrt(a[name].mean()),np.sqrt(a.seasonal.mean()),
+          b[name].mean(),b.seasonal.mean(),int((diff>0).sum()),len(r),c[name].mean(),c.seasonal.mean()])
+pd.DataFrame(summary,columns=['km','scope','supported','buffer','baseline','blocks','rmse_base','rmse_seasonal','mae_base','mae_seasonal','blocks_improved','rankable_blocks','rho_base','rho_seasonal']).to_csv(out/'summary.csv',index=False)
