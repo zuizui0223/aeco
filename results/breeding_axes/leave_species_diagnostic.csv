@@ -1,0 +1,19 @@
+dataset,excluded_species,sites,blocks,excess,p_upper
+frog_month,none,34,2,0.3354637594185504,0.0052
+frog_month,Geocrinia leai,16,2,0.33009161356080746,0.0292
+frog_month,Heleioporus albopunctatus,29,1,0.13343484788911805,0.0622
+frog_month,Heleioporus barycragus,32,2,0.32588856660220933,0.01
+frog_month,Heleioporus eyrei,9,2,0.49858543137198863,0.0014
+frog_month,Heleioporus psammophilus,33,2,0.32814197248051763,0.0088
+frog_month,Limnodynastes dorsalis,0,0,,
+frog_month,Myobatrachus gouldii,30,2,0.366502764838682,0.002
+frog_month,Pseudophryne guentheri,22,1,0.06999127098146901,0.3098
+frog_event,none,28,2,0.34336322392683666,0.0068
+frog_event,Geocrinia leai,10,2,0.47030968693738745,0.0014
+frog_event,Heleioporus albopunctatus,24,1,0.16361244471116446,0.0482
+frog_event,Heleioporus barycragus,27,2,0.3392597186103887,0.0082
+frog_event,Heleioporus eyrei,7,2,0.5021104220844169,0.0048
+frog_event,Heleioporus psammophilus,28,2,0.3445210409603288,0.006
+frog_event,Limnodynastes dorsalis,0,0,,
+frog_event,Myobatrachus gouldii,28,2,0.3534722329081201,0.0034
+frog_event,Pseudophryne guentheri,20,1,0.11025205041008199,0.1796
