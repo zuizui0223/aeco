@@ -14,7 +14,7 @@ POOL=set(T.species); CAL=defaultdict(set); PAIR=Counter(); COVER=defaultdict(set
 def block(x,y): return f'{min(int((x+180)//30),11)}_{int((y+90)//20)}'
 def fetch(url,sha=None):
     req=urllib.request.Request(url,headers={'User-Agent':'aeco-acoustic-breeding-study/1.0'})
-    with urllib.request.urlopen(req,timeout=180) as r: b=r.read()
+    with urllib.request.urlopen(req,timeout=60) as r: b=r.read()
     got=hashlib.sha256(b).hexdigest()
     if sha and got!=sha: raise ValueError(f'hash drift {url}: {got} expected {sha}')
     return b,got
@@ -24,9 +24,15 @@ def add_event(source,b,m,e,species):
     for a,c in combinations(sorted(species),2): PAIR[source,b,a,c]+=1
 
 def frogid():
-    url='https://dwca-exports.ala.org.au/dr14760.zip'; pin='f5dd70ed07956e3e37de4fb04692b83a9d726eae2312767c9eda2dcbf61f759d'
+    url='https://dwca-exports.ala.org.au/dr14760.zip'; pin='5c00726dd60f3fe4b359e5b420b4e52dd5969b269fd8657f251602828de8c3a8'
     data,sha=fetch(url,pin); ns={'dwc':'http://rs.tdwg.org/dwc/text/'}; counts=Counter(); events={}; conflicts=set(); unmatched=Counter(); tf=TimezoneFinder(in_memory=True); cache={}
     with zipfile.ZipFile(io.BytesIO(data)) as z:
+        manifest=z.namelist()
+        eml=[n for n in manifest if n.lower().endswith('eml.xml')]
+        assert eml,'Source archive must contain EML metadata'
+        root=ET.fromstring(z.read(eml[0]))
+        titles=[x.text for x in root.iter() if x.tag.rsplit('}',1)[-1]=='title' and x.text]
+        assert any('frogid' in x.lower().replace(' ','') for x in titles),titles
         core=ET.fromstring(z.read('meta.xml')).find('dwc:core',ns)
         fields={f.attrib['term'].rsplit('/',1)[-1].rsplit('#',1)[-1]:int(f.attrib['index']) for f in core.findall('dwc:field',ns)}
         req={'eventID','scientificName','eventDate','eventTime','decimalLatitude','decimalLongitude','coordinateUncertaintyInMeters'}; assert req<=fields.keys(),fields
@@ -60,7 +66,7 @@ def frogid():
                 events[eid][1].add(sp)
     for eid,(meta,spp) in events.items():
         if eid not in conflicts:add_event('FrogID',meta[3],meta[4],eid,spp)
-    REPORT['FrogID']={'url':url,'sha256':sha,'counts':dict(counts),'events_conflicted':len(conflicts),'unmatched_names':dict(unmatched.most_common(300))}
+    REPORT['FrogID']={'url':url,'sha256':sha,'prior_sha256':'f5dd70ed07956e3e37de4fb04692b83a9d726eae2312767c9eda2dcbf61f759d','manifest':manifest,'eml_titles':titles,'counts':dict(counts),'events_conflicted':len(conflicts),'unmatched_names':dict(unmatched.most_common(300))}
 
 def naamp():
     url='https://www.sciencebase.gov/catalog/item/583dc314e4b0d1899f9dea8d?format=json'
@@ -101,9 +107,11 @@ def naamp():
     REPORT['NAAMP']={'url':url,'doi':'10.5066/F7G44NG0','hashes':hashes,'counts':dict(counts),'unmatched_names':dict(unmatched.most_common(300))}
 
 if __name__=='__main__':
-    for fn in [frogid,naamp]:
+    from concurrent.futures import ThreadPoolExecutor
+    def run(fn):
         try:fn()
         except Exception as e:REPORT[fn.__name__]={'error':repr(e)};print(fn.__name__,repr(e),flush=True)
+    with ThreadPoolExecutor(max_workers=2) as executor:list(executor.map(run,[frogid,naamp]))
     pd.DataFrame([(s,b,sp,m) for (s,b,sp),months in sorted(CAL.items()) for m in sorted(months)],columns=['source','block','species','month']).to_csv(OUT/'acoustic_calendar.csv',index=False)
     pd.DataFrame([(*k,n) for k,n in sorted(PAIR.items())],columns=['source','block','species_a','species_b','events']).to_csv(OUT/'acoustic_pairs.csv',index=False)
     pd.DataFrame([(s,b,len(ev),len(SPECIES[s,b])) for (s,b),ev in sorted(COVER.items())],columns=['source','block','events','species']).to_csv(OUT/'acoustic_coverage.csv',index=False)
