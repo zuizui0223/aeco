@@ -53,7 +53,7 @@ source=Path(__file__).with_name('regional_structure_overlap.py')
 code=source.read_text()
 exec(compile(code[code.index('# Design features available'):code.index('preds=[]')],str(source),'exec'))
 prior_source=Path(__file__).with_name('regional_community_composition.py').read_text()
-exec(compile(prior_source[prior_source.index('trait_features='):prior_source.index('phycols=add_columns')],str(source),'exec'))
+exec(compile(prior_source[prior_source.index('phy_features='):prior_source.index('phycols=add_columns')],str(source),'exec'))
 base=np.r_[basecols,p,p+1,add_columns(trait_features),add_columns(phy_features)]
 supportcols=add_columns(['voucher_localities','voucher_species','calendar_species','spatial_pairs','known_pairs','seasonal_pairs','acoustic_events','acoustic_species','acoustic_pairs'])
 spcols=add_columns(['sp_both','sp_mixed','sp_jaccard','sp_identical'])
