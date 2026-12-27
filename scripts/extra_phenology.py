@@ -98,7 +98,10 @@ def anuraset():
     assert hashlib.md5(raw).hexdigest()=='3806a76cc7e6d6b9186a5c7bef442723'
     d=pd.read_csv(io.BytesIO(raw));print('AnuraSet header',list(d),flush=True)
     # Species codes and filename columns determined by actual header, filename parsing strict.
-    cmap={c:CODE[c.upper()] for c in d if c.upper() in CODE and CODE[c.upper()] in families}
+    headers={c:c.upper().removeprefix('SPECIES_') for c in d if c.upper().startswith('SPECIES_')}
+    assert set(headers.values())==set(CODE),(set(headers.values())-set(CODE),set(CODE)-set(headers.values()))
+    cmap={c:CODE[k] for c,k in headers.items() if CODE[k] in families}
+    assert cmap,'No species columns matched; check schema'
     fname=next(c for c in d if d[c].astype(str).str.contains(r'INCT\d+_\d{8}_\d{6}').any())
     ev=defaultdict(list);cv={};blocks={};seen=set();positive=0
     for r in d.to_dict('records'):
@@ -115,7 +118,7 @@ def anuraset():
         # Four independently monitored sites; actual numeric coordinates unavailable.
         blocks[sid]=sid
     a,support=graph(ev,'anuraset',cv,blocks);pd.DataFrame(support).to_csv(OUT/'anuraset_support.csv',index=False)
-    return dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),records=len(d),parsed_recordings=len(seen),positive_matched_recordings=positive,mapped_codes=cmap,unmapped_headers=[c for c in d if re.fullmatch('[A-Za-z]{6}',c) and c.upper() not in CODE],**a)
+    return dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),records=len(d),parsed_recordings=len(seen),positive_matched_recordings=positive,mapped_codes=cmap,unmapped_headers=[c for c,k in headers.items() if k not in CODE],**a)
 result={}
 for fn in [forti,anuraset]:
     try:result[fn.__name__]=fn()
