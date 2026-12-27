@@ -1,0 +1,7 @@
+dataset,edges,positive,sites,blocks,unique_species,tree_supported,rain_supported,unique_pairs
+forti_observation_month,19,10,15,2,17,19,19,17
+forti_observation_yearmonth,19,8,15,2,17,19,19,17
+forti_literature_month,299,274,25,2,45,279,299,209
+anuraset_month,22,20,3,3,10,22,0,22
+anuraset_yearmonth,22,19,3,3,10,22,0,22
+anuraset_event,22,11,3,3,10,22,0,22

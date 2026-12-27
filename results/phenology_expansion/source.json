@@ -1,0 +1,57 @@
+{
+  "forti": {
+    "provenance": {
+      "url": "https://zenodo.org/records/6811407/files/TableS2.xlsx?download=1",
+      "final_url": "https://zenodo.org/records/6811407/files/TableS2.xlsx?download=1",
+      "md5": "1da34c8eda2252cfb2bb12a4e9055555",
+      "sha256": "472ac7f596b16d09559295c622fa4b17de735391ddc88fd5d08a24ef70d81430",
+      "bytes": 1244067,
+      "previous_errors": []
+    },
+    "observation_counts": {
+      "matched": 1266,
+      "adult_cue": 105,
+      "plausible_coordinate": 105
+    },
+    "observation": {
+      "sites": 15,
+      "events": 105,
+      "species": 34,
+      "month_edges": 19,
+      "yearmonth_edges": 19,
+      "same_recording_edges": 0
+    },
+    "literature_counts": {
+      "qualified_rows": 128
+    },
+    "literature_sites": 25,
+    "literature_edges": 299,
+    "literature_positive": 274
+  },
+  "anuraset": {
+    "url": "https://zenodo.org/records/8056090/files/weak_labels.csv?download=1",
+    "sha256": "05548ea0e04b8a3e6822c0df1caeeb906e7875d8c29de26f593284176a3f1909",
+    "records": 1612,
+    "parsed_recordings": 1612,
+    "positive_matched_recordings": 699,
+    "mapped_codes": {
+      "SPECIES_ADEMAR": "Adenomera marmorata",
+      "SPECIES_LEPFLA": "Leptodactylus flavopictus",
+      "SPECIES_LEPFUS": "Leptodactylus fuscus",
+      "SPECIES_LEPLAB": "Leptodactylus labyrinthicus",
+      "SPECIES_LEPLAT": "Leptodactylus latrans",
+      "SPECIES_LEPNOT": "Leptodactylus notoaktites",
+      "SPECIES_LEPPOD": "Leptodactylus podicipinus",
+      "SPECIES_PHYCUV": "Physalaemus cuvieri",
+      "SPECIES_PHYDIS": "Phyllomedusa distincta",
+      "SPECIES_SCIRIZ": "Scinax rizibilis"
+    },
+    "unmapped_headers": [],
+    "sites": 3,
+    "events": 1612,
+    "species": 10,
+    "month_edges": 22,
+    "yearmonth_edges": 22,
+    "same_recording_edges": 11
+  }
+}
