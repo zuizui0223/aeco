@@ -26,11 +26,29 @@ h=list(next(it))
 d=pd.DataFrame(it,columns=[f'{v}_{i}' if h.count(v)>1 else v for i,v in enumerate(h)])
 w.close()
 assert len(d)==760
+def coord(v):
+    if pd.isna(v):return None
+    s=str(v).strip().upper().replace(',','.')
+    directions=re.findall(r'[NSEWO]',s)
+    if len(directions)>1:return None
+    direction=directions[0] if directions else ''
+    s=re.sub(r'[NSEWO]','',s).strip()
+    if not re.fullmatch(r"[+\-\d.\s°º'’‘\"”″′]+",s):return None
+    parts=re.findall(r'[+-]?\d+(?:\.\d+)?',s)
+    if not 1<=len(parts)<=3:return None
+    a=list(map(float,parts))
+    if len(a)>1 and (not direction or any(not 0<=x<60 for x in a[1:])):return None
+    if direction and a[0]<0 and direction in 'NE':return None
+    sign=-1 if a[0]<0 or direction in ('S','W','O') else 1
+    return sign*(abs(a[0])+sum(v/60**i for i,v in enumerate(a[1:],1)))
+assert np.isclose(coord("22° 30’ 31’’ S"),-22-30/60-31/3600)
+assert np.isclose(coord("-20.08333°"),-20.08333)
+assert coord("20°29’66”S") is None
 forti_rows=0
 for _,r in d.iterrows():
     sp=norm(r['checked name (FROST)'])
     if sp not in families or norm(r.family)!=families[sp]:continue
-    x,y=number(r.Longitude),number(r.Latitude)
+    x,y=coord(r.Longitude),coord(r.Latitude)
     if x is None or y is None or not (-75<=x<=-32 and -35<=y<=6):continue
     months=pd.to_numeric(r[MC],errors='coerce')
     if not months.isin([0,1]).all() or not months.sum():continue
@@ -45,7 +63,7 @@ assert path and receipt['archive_sha256']==ARCHIVE_SHA,receipt
 counts=Counter();parts=[];evidence=Counter()
 # Exact positive terms only, no general collection month interpreted as breeding.
 positive={'breeding','reproductive','in breeding condition','amplexus','amplectant',
-          'gravid','ovigerous','egg laying','oviposition','spawning','calling','advertisement calling'}
+          'gravid','ovigerous','egg laying','oviposition','spawning','calling','advertisement calling','in amplexus','breeding adult','actively breeding','egg-laying','oviposition observed'}
 with zipfile.ZipFile(path) as z:
     member=receipt['member']
     with z.open(member) as stream:
@@ -73,8 +91,8 @@ with zipfile.ZipFile(path) as z:
         lic=q.license.str.lower().str.strip().str.rstrip('/')
         q=q[lic.str.fullmatch(r'(?:https?://creativecommons\.org/(?:licenses/(?:by|by-nc)/4\.0|publicdomain/zero/1\.0)|cc[_ -]?(?:by[_ -]?nc|by|0)[_ -]?(?:4\.0|1\.0)?)')|lic.isin(['cc0_1_0','cc_by_4_0','cc_by_nc_4_0'])]
         counts['qualified_dated']+=len(q)
-        q=q[q.coordinateUncertaintyInMeters.between(0,1000)].copy()
-        counts['precision_1km']+=len(q)
+        q=q[q.coordinateUncertaintyInMeters.between(0,5000)].copy()
+        counts['precision_5km']+=len(q)
         if not len(q):continue
         q['block']=[block(x,y) for x,y in zip(q.decimalLongitude,q.decimalLatitude)]
         breeding=np.zeros(len(q),bool)
@@ -86,31 +104,39 @@ with zipfile.ZipFile(path) as z:
         for b,sp,m in q.loc[breeding,['block','species','month']].itertuples(index=False,name=None):
             calendar[b,sp].add(int(m))
         counts['explicit_breeding_rows']+=int(breeding.sum())
-        parts.append(q[['block','species','decimalLongitude','decimalLatitude','year','month']])
+        parts.append(q[['block','species','decimalLongitude','decimalLatitude','year','month','coordinateUncertaintyInMeters']])
 assert counts['raw']==v43.EXPECTED_ROWS
 path.unlink()
 points=pd.concat(parts,ignore_index=True).drop_duplicates()
 points['month']=points.month.astype(int)
 # Use unique species-coordinate-month records for proximity, not multiple museum copies.
-points=points.drop_duplicates(['block','species','decimalLongitude','decimalLatitude','month'])
+points=points.sort_values('coordinateUncertaintyInMeters').drop_duplicates(['block','species','decimalLongitude','decimalLatitude','month'])
 support=[];pairs=[]
 def xyz(frame):
     x,y=np.radians(frame[['decimalLongitude','decimalLatitude']].to_numpy().T)
     return np.c_[np.cos(x)*np.cos(y),np.sin(x)*np.cos(y),np.sin(y)]
-radius=2*np.sin(8/12742)
+radius=2*np.sin(10/12742)
 def near(a,b):
     if not len(a) or not len(b):return False
-    return bool((cKDTree(b).query(a,k=1)[0]<=radius).any())
+    xa,xb=xyz(a),xyz(b)
+    ea=a.coordinateUncertaintyInMeters.to_numpy()/1000
+    eb=b.coordinateUncertaintyInMeters.to_numpy()/1000
+    treeb=cKDTree(xb)
+    for i,js in enumerate(treeb.query_ball_point(xa,radius)):
+        if len(js):
+            distance=12742*np.arcsin(np.minimum(1,np.linalg.norm(xb[js]-xa[i],axis=1)/2))
+            if np.any(distance+ea[i]+eb[js]<=10+1e-9):return True
+    return False
 for b,q in points.groupby('block'):
     groups={s:z for s,z in q.groupby('species')}
     support.append([b,len(q),len(groups),sum(bool(calendar.get((b,s))) for s in groups)])
     trees={s:cKDTree(xyz(z)) for s,z in groups.items()}
     for a,c in combinations(sorted(groups),2):
-        if not (trees[c].query(trees[a].data)[0]<=radius).any():continue
+        if not (trees[c].query(trees[a].data)[0]<=radius).any() or not near(groups[a],groups[c]):continue
         ca,cc=calendar.get((b,a),set()),calendar.get((b,c),set())
         shared=ca&cc
         known=bool(ca and cc)
-        hit=[m for m in shared if near(xyz(groups[a][groups[a].month==m]),xyz(groups[c][groups[c].month==m]))]
+        hit=[m for m in shared if near(groups[a][groups[a].month==m],groups[c][groups[c].month==m])]
         pairs.append([b,a,c,known,len(shared),len(hit)])
 pd.DataFrame(support,columns=['block','voucher_locality_months','voucher_species','calendar_species']).to_csv(out/'coverage.csv',index=False)
 pd.DataFrame(pairs,columns=['block','species_a','species_b','both_calendar','shared_months','near_shared_months']).to_csv(out/'pairs.csv',index=False)

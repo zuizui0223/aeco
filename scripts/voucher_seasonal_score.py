@@ -66,11 +66,12 @@ for km in (200,100):
                     enough=len(set(blockid[tr]))>=4 and sum(len(set(blockid[split(tr,k,buffer)[0]]))>=3 for k in set(blockid[tr]))>=3
                     # Require at least two training regions with seasonal information for any seasonal prediction.
                     train_support=len(set(blockid[tr[d.seasonal_pairs.iloc[tr].to_numpy()>0]]))
-                    if not enough or train_support<2:
+                    if not enough:
                         audit.append([km,scope,supported,buffer,b,'insufficient_training',train_support])
                         continue
                     audit.append([km,scope,supported,buffer,b,'scored',train_support])
                     for model,cols in models:
+                        if model=='seasonal' and train_support<2:continue
                         alpha=choose(tr,cols,buffer)
                         v=fit(tr,te,cols,alpha)
                         records.extend([km,scope,supported,buffer,b,d.structure.iloc[i],model,Y[i],pred,alpha] for i,pred in zip(te,v))
@@ -89,9 +90,12 @@ for key,g in fold.groupby(['km','scope','supported','buffer']):
     a=g.pivot(index='block',columns='model',values='mse')
     b=g.pivot(index='block',columns='model',values='mae')
     c=g.pivot(index='block',columns='model',values='rho')
-    for name in ('grid_coverage','spatial'):
-        diff=a[name]-a.seasonal
-        r=(c.seasonal-c[name]).dropna()
-        summary.append([*key,name,len(a),np.sqrt(a[name].mean()),np.sqrt(a.seasonal.mean()),
-          b[name].mean(),b.seasonal.mean(),int((diff>0).sum()),len(r),c[name].mean(),c.seasonal.mean()])
-pd.DataFrame(summary,columns=['km','scope','supported','buffer','baseline','blocks','rmse_base','rmse_seasonal','mae_base','mae_seasonal','blocks_improved','rankable_blocks','rho_base','rho_seasonal']).to_csv(out/'summary.csv',index=False)
+    for name,added in [('grid_coverage','spatial'),('grid_coverage','seasonal'),('spatial','seasonal')]:
+        if added not in a:continue
+        keep=a[[name,added]].dropna().index
+        if not len(keep):continue
+        diff=a.loc[keep,name]-a.loc[keep,added]
+        r=(c.loc[keep,added]-c.loc[keep,name]).dropna()
+        summary.append([*key,name,added,len(keep),np.sqrt(a.loc[keep,name].mean()),np.sqrt(a.loc[keep,added].mean()),
+          b.loc[keep,name].mean(),b.loc[keep,added].mean(),int((diff>0).sum()),len(r),c.loc[keep,name].mean(),c.loc[keep,added].mean()])
+pd.DataFrame(summary,columns=['km','scope','supported','buffer','baseline','added','blocks','rmse_base','rmse_added','mae_base','mae_added','blocks_improved','rankable_blocks','rho_base','rho_added']).to_csv(out/'summary.csv',index=False)
