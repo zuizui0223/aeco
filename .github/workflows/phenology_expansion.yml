@@ -1,0 +1,39 @@
+name: Neotropical reproductive activity expansion
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['scripts/extra_phenology*.py','.github/workflows/phenology_expansion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  null-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy pyproj openpyxl pyreadr xarray biopython
+      - uses: actions/download-artifact@v4
+        with:
+          name: v35-rainfall-pools
+          run-id: 46615284680
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: displacement-inputs
+          run-id: 50233265901
+          github-token: ${{ github.token }}
+          path: inputs
+      - run: cp inputs/species_rainfall.csv rain.csv
+      - run: OPENBLAS_NUM_THREADS=1 python -u scripts/extra_phenology.py
+      - run: OPENBLAS_NUM_THREADS=1 python -u scripts/extra_phenology_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phenology-expansion-results
+          path: results/phenology_expansion/
