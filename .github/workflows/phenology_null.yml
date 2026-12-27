@@ -1,0 +1,43 @@
+name: Local breeding synchrony structure displacement
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['scripts/phenology_*.py','scripts/null_utils.py','.github/workflows/phenology_null.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  null-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy openpyxl pyreadr xarray timezonefinder biopython
+      - uses: actions/download-artifact@v4
+        with:
+          name: v35-rainfall-pools
+          run-id: 46615284680
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: displacement-inputs
+          run-id: 50233265901
+          github-token: ${{ github.token }}
+          path: inputs
+      - run: cp inputs/species_rainfall.csv rain.csv
+      - name: Rebuild local voucher graph and assign location climate
+        run: OPENBLAS_NUM_THREADS=1 python -u scripts/phenology_vouchers.py
+      - name: Rebuild local FrogID calling graphs
+        run: OPENBLAS_NUM_THREADS=1 python -u scripts/phenology_frog.py
+      - name: Conditional randomization and interaction
+        run: OPENBLAS_NUM_THREADS=1 python -u scripts/phenology_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phenology-null-results
+          path: results/phenology_null/
