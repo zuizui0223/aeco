@@ -1,0 +1,31 @@
+name: Literature breeding microhabitat fixed pool
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['scripts/field_niche.py','data/literature/field_niche_evidence.tsv','.github/workflows/field_niche.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - uses: actions/download-artifact@v4
+        with:
+          name: breeding-axes-results
+          run-id: 52116941835
+          github-token: ${{ github.token }}
+          path: inputs/breeding_axes
+      - run: cp inputs/breeding_axes/species_axes.csv inputs/species_axes.csv
+      - run: OPENBLAS_NUM_THREADS=1 python -u scripts/field_niche.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-niche-results
+          path: results/field_niche/
