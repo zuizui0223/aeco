@@ -1,0 +1,4 @@
+size,pools,negative,positive,nominal_significant
+large,6,6,0,6
+medium,6,6,0,6
+small,6,2,4,2

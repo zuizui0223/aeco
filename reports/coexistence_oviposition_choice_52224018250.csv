@@ -1,0 +1,2 @@
+study_id,species,cue,portfolio,control,cue_choices,n,control_fraction,ci_low,ci_high,odds_control_vs_cue,p_two_sided
+DillonFiano2000,Engystomops pustulosus,conspecific_foam_nest,foam_floating,21,9,30,0.7,0.5060409585374464,0.852654815245299,2.3333333333333335,0.042773945257067694

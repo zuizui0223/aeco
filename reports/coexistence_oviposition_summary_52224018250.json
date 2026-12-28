@@ -1,0 +1,62 @@
+{
+  "pool_n": 408,
+  "pool_sha256": "b7cf4431fea362ab1c07f25bc4d94ae4f27ce3422d2283d6c45d5c4024cef136",
+  "shortlist_n": 38,
+  "shortlist_multi_species_n": 13,
+  "shortlist_same_portfolio_metadata_n": 6,
+  "screening_note": "Title triage; not full text. Metadata species not necessarily focal species.",
+  "studies_source_reviewed_n": 12,
+  "studies_with_fixed_focal": 10,
+  "studies_with_same_portfolio_heterospecific": 3,
+  "natural_candidate_sites": 3,
+  "primary_rows": 0,
+  "eligible_primary_blocks": 0,
+  "primary_inference": "NOT_ESTIMABLE",
+  "global_phylogenetic_p": null,
+  "conspecific_experimental_results": [
+    {
+      "study_id": "DillonFiano2000",
+      "species": "Engystomops pustulosus",
+      "cue": "conspecific_foam_nest",
+      "portfolio": "foam_floating",
+      "control": 21,
+      "cue_choices": 9,
+      "n": 30,
+      "control_fraction": 0.7,
+      "ci_low": 0.5060409585374464,
+      "ci_high": 0.852654815245299,
+      "odds_control_vs_cue": 2.3333333333333335,
+      "p_two_sided": 0.042773945257067694
+    }
+  ],
+  "halloy_descriptive": [
+    {
+      "size": "large",
+      "pools": 6,
+      "negative": 6,
+      "positive": 0,
+      "nominal_significant": 6
+    },
+    {
+      "size": "medium",
+      "pools": 6,
+      "negative": 6,
+      "positive": 0,
+      "nominal_significant": 6
+    },
+    {
+      "size": "small",
+      "pools": 6,
+      "negative": 2,
+      "positive": 4,
+      "nominal_significant": 2
+    }
+  ],
+  "marsh2000_descriptive": {
+    "observed_variance_mean": 0.498,
+    "expected_from_male_dispersion": 0.753,
+    "relative_deficit": 0.33864541832669326,
+    "source": "Results; 48 arrays, no new inference"
+  },
+  "note": "Conspecific choice, larval performance, natural site non-detection and external heterospecific experiments are NOT same-structure heterospecific niche displacement."
+}
