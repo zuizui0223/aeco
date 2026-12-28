@@ -1,0 +1,11 @@
+study_id	species	axis	n_nests	n_random	used_pct	available_pct	locator
+Giaretta2019	Leptodactylus labyrinthicus	hidden	20	40	95	50	Table 1
+Giaretta2019	Leptodactylus syphax	hidden	21	42	100	24	Table 1
+Giaretta2019	Leptodactylus labyrinthicus	lotic	20	40	70	67	Table 1
+Giaretta2019	Leptodactylus syphax	lotic	21	42	91	95	Table 1
+Giaretta2019	Leptodactylus labyrinthicus	transparent	20	40	80	70	Table 1
+Giaretta2019	Leptodactylus syphax	transparent	21	42	86	88	Table 1
+Giaretta2019	Leptodactylus labyrinthicus	predators	20	40	85	67	Table 1
+Giaretta2019	Leptodactylus syphax	predators	21	42	38	21	Table 1
+Giaretta2019	Leptodactylus labyrinthicus	positive_dispersion	20	40	95	87	Table 1
+Giaretta2019	Leptodactylus syphax	positive_dispersion	21	42	95	69	Table 1
