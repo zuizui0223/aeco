@@ -54,9 +54,9 @@ Z=np.c_[np.log(valid.annual_mm.values),valid.seasonality_cv.values];Z=(Z-Z.mean(
 clim=dict(zip(valid.index,Z))
 ps=[distance(a,b) for _,g in valid.groupby('portfolio') for a,b in combinations(g.index,2)]
 phy_scale=float(np.median(ps));assert phy_scale>0
-cov=[];profiles=[];rows=[];pred=[];div=[]
+cov=[];profiles=[];rows=[];pred=[];div=[];pair_rows=[];pair_support=[]
 axes=sorted(e.axis.unique())
-flags={'Polypedates insularis':'documented artificial tank/barrel substrates vs frozen leaf/branch', 'Rhacophorus reinwardtii':'reported ground and trunk foam vs frozen leaf/branch', 'Engystomops pustulosus':'documented unusual tree-hole foam vs floating', 'Physalaemus cuvieri':'reported bank soil contact vs frozen floating', 'Chiromantis nongkhorensis':'reported arboreal foam vs frozen floating', 'Polypedates taeniatus':'reported ground foam vs frozen leaf/branch', 'Rhacophorus vampyrus':'reported tree cavity foam vs frozen leaf/branch'}
+flags={'Leiopelma archeyi':'field tree-fern cavity vs frozen burrow', 'Philoria loveridgei':'reported unfoamed jelly vs frozen foam depression', 'Polypedates insularis':'documented artificial tank/barrel substrates vs frozen leaf/branch', 'Rhacophorus reinwardtii':'reported ground and trunk foam vs frozen leaf/branch', 'Engystomops pustulosus':'documented unusual tree-hole foam vs floating', 'Physalaemus cuvieri':'reported bank soil contact vs frozen floating', 'Chiromantis nongkhorensis':'reported arboreal foam vs frozen floating', 'Polypedates taeniatus':'reported ground foam vs frozen leaf/branch', 'Rhacophorus vampyrus':'reported tree cavity foam vs frozen leaf/branch'}
 pd.DataFrame([dict(species=s,portfolio=p.loc[s,'portfolio'],reason=r) for s,r in flags.items()]).to_csv(O/'architecture_conflict_flags.csv',index=False)
 for tier in ['primary','all','primary_compatible']:
  for axis in axes:
@@ -100,6 +100,31 @@ for tier in ['primary','all','primary_compatible']:
    test=sorted(set(Y)&set(valid.index)); base=dict(tier=tier,axis=axis,method=method)
    field_regions=g.groupby('species').region.agg(set).to_dict()
    sources=g.groupby('species').source.agg(set).to_dict()
+   # Direct differentiation test: two held-out species in the same observed region
+   # and exact architecture, with common training outside the entire test region.
+   # Multi-region species are not used as test pairs because profiles aggregate locations.
+   # L2 on the same profiles as the individual model; baseline is training pair mean distance.
+   pair_start=len(pair_rows)
+   for reg in sorted(set.union(*(field_regions[t] for t in test)) if test else set()):
+    for port in sorted(set(valid.loc[test,'portfolio'])):
+     target=[t for t in test if valid.loc[t,'portfolio']==port and field_regions[t]=={reg}]
+     train=[t for t in test if valid.loc[t,'portfolio']==port and reg not in field_regions[t]]
+     if len(target)<2 or len(train)<3:continue
+     Yt=np.vstack([Y[t] for t in train])
+     baseline=float(np.mean([np.linalg.norm(Y[a]-Y[b]) for a,b in combinations(train,2)]))
+     models={m:{} for m in ['phylogeny','climate','joint']}
+     for t in target:
+      wp=np.exp(-np.array([distance(t,a) for a in train])/phy_scale)
+      wc=np.exp(-np.array([np.linalg.norm(clim[t]-clim[a]) for a in train])**2/2)
+      for m,w in [('phylogeny',wp),('climate',wc),('joint',wp*wc)]:
+       models[m][t]=np.average(Yt,axis=0,weights=w)
+     for a,b in combinations(target,2):
+      obs=float(np.linalg.norm(Y[a]-Y[b]))
+      rec=dict(**base,field_region=reg,architecture=port,species_a=a,species_b=b,n_train=len(train),observed=obs,baseline=baseline)
+      for m in models:rec[m]=float(np.linalg.norm(models[m][a]-models[m][b]))
+      pair_rows.append(rec)
+   ps=pair_rows[pair_start:]
+   pair_support.append(dict(**base,n_pairs=len(ps),n_regions=len({r['field_region'] for r in ps}),n_species=len({r[k] for r in ps for k in ['species_a','species_b']}),status='DESCRIPTIVE_ONLY' if ps else 'NOT_ESTIMABLE'))
    for split in ['species','genus','region','family','field_region','source']:
     errors={m:[] for m in ['portfolio','phylogeny','climate','joint']};used=[]
     for s in test:
@@ -134,6 +159,25 @@ if not P.empty:
  for m in ['phylogeny','climate','joint']:
   Rg[m+'_skill']=1-Rg[m]/Rg.baseline.where(Rg.baseline>1e-15)
  Rg.to_csv(O/'field_region_architecture_errors.csv',index=False)
+pd.DataFrame(pair_support).to_csv(O/'field_region_pair_support.csv',index=False)
+pd.DataFrame(pair_rows,columns=['tier','axis','method','field_region','architecture','species_a','species_b','n_train','observed','baseline','phylogeny','climate','joint']).to_csv(O/'field_region_pair_predictions.csv',index=False)
+# Pair estimates are not independent; report cell-mean errors and region-balanced
+# summary descriptively, never a pair-level significance test.
+pairdf=pd.DataFrame(pair_rows)
+if not pairdf.empty:
+ for m in ['baseline','phylogeny','climate','joint']:
+  pairdf[m+'_sqerr']=(pairdf[m]-pairdf.observed)**2
+ keys=['tier','axis','method','field_region','architecture']
+ ag=pairdf.groupby(keys,as_index=False).agg(n_pairs=('observed','size'),**{m:(m+'_sqerr','mean') for m in ['baseline','phylogeny','climate','joint']})
+ ag.to_csv(O/'field_region_pair_cell_errors.csv',index=False)
+ region=ag.groupby(['tier','axis','method','field_region'],as_index=False)[['baseline','phylogeny','climate','joint']].mean()
+ balanced=region.groupby(['tier','axis','method'],as_index=False).agg(n_regions=('field_region','size'),**{m:(m,'mean') for m in ['baseline','phylogeny','climate','joint']})
+ for m in ['phylogeny','climate','joint']:
+  balanced[m+'_skill']=1-balanced[m]/balanced.baseline.where(balanced.baseline>1e-15)
+ balanced.to_csv(O/'field_region_pair_balanced_errors.csv',index=False)
+else:
+ pd.DataFrame(columns=['tier','axis','method','field_region','architecture','n_pairs','baseline','phylogeny','climate','joint']).to_csv(O/'field_region_pair_cell_errors.csv',index=False)
+ pd.DataFrame(columns=['tier','axis','method','n_regions','baseline','phylogeny','climate','joint','phylogeny_skill','climate_skill','joint_skill']).to_csv(O/'field_region_pair_balanced_errors.csv',index=False)
 R=pd.DataFrame(rows);R.to_csv(O/'prediction_comparison.csv',index=False)
 # Within-study substrate effect for Okinawa table: descriptive weighted mean,
 # pooled summaries are not independent species.
