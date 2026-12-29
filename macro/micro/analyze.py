@@ -21,7 +21,7 @@ assert e.source.str.startswith('https://').all()
 assert set(e.tier)=={'primary','secondary'}
 # Unit and observation-type separation; no nest thickness or perch height.
 num=e.axis!='substrate';assert (e.loc[num,['estimate','lo','hi']].notna().any(axis=1)).all()
-assert (e.loc[num,'unit']==e.loc[num,'axis'].map(lambda x:'mL' if x=='water_volume' else 'cm')).all()
+assert (e.loc[num,'unit']==e.loc[num,'axis'].map(lambda x:'mL' if x=='water_volume' else 'm2' if x=='water_area' else 'cm')).all()
 assert (e.loc[num,['estimate','lo','hi']].min(axis=1)>=0).all()
 assert not ((e.lo>e.hi)&e.lo.notna()&e.hi.notna()).any()
 p=p.set_index('species')
@@ -56,7 +56,7 @@ ps=[distance(a,b) for _,g in valid.groupby('portfolio') for a,b in combinations(
 phy_scale=float(np.median(ps));assert phy_scale>0
 cov=[];profiles=[];rows=[];pred=[];div=[]
 axes=sorted(e.axis.unique())
-flags={'Chiromantis nongkhorensis':'reported arboreal foam vs frozen floating', 'Polypedates taeniatus':'reported ground foam vs frozen leaf/branch', 'Rhacophorus vampyrus':'reported tree cavity foam vs frozen leaf/branch'}
+flags={'Rhacophorus reinwardtii':'reported ground and trunk foam vs frozen leaf/branch', 'Engystomops pustulosus':'documented unusual tree-hole foam vs floating', 'Physalaemus cuvieri':'reported bank soil contact vs frozen floating', 'Chiromantis nongkhorensis':'reported arboreal foam vs frozen floating', 'Polypedates taeniatus':'reported ground foam vs frozen leaf/branch', 'Rhacophorus vampyrus':'reported tree cavity foam vs frozen leaf/branch'}
 pd.DataFrame([dict(species=s,portfolio=p.loc[s,'portfolio'],reason=r) for s,r in flags.items()]).to_csv(O/'architecture_conflict_flags.csv',index=False)
 for tier in ['primary','all','primary_compatible']:
  for axis in axes:
@@ -98,28 +98,42 @@ for tier in ['primary','all','primary_compatible']:
    # Predict every held-out profile from species of identical architecture.
    # At least three training species, and all methods evaluated on identical test rows.
    test=sorted(set(Y)&set(valid.index)); base=dict(tier=tier,axis=axis,method=method)
-   for split in ['species','genus','region','family']:
+   field_regions=g.groupby('species').region.agg(set).to_dict()
+   sources=g.groupby('species').source.agg(set).to_dict()
+   for split in ['species','genus','region','family','field_region','source']:
     errors={m:[] for m in ['portfolio','phylogeny','climate','joint']};used=[]
     for s in test:
      h=valid.loc[s];train=[t for t in test if t!=s and valid.loc[t,'portfolio']==h.portfolio]
-     if split!='species':
+     if split=='field_region':
+      train=[t for t in train if not field_regions[t]&field_regions[s]]
+     elif split=='source':
+      train=[t for t in train if not sources[t]&sources[s]]
+     elif split!='species':
       col={'genus':'genus','region':'dominant_region','family':'family_as_used'}[split];train=[t for t in train if valid.loc[t,col]!=h[col]]
      if len(train)<3:continue
      phy=np.array([distance(s,t) for t in train]);cl=np.array([np.linalg.norm(clim[s]-clim[t]) for t in train])
      wp=np.exp(-phy/phy_scale);wc=np.exp(-cl**2/2);Yt=np.vstack([Y[t] for t in train])
-     row=dict(**base,split=split,species=s,portfolio=h.portfolio,genus=h.genus,region=h.dominant_region,n_train=len(train))
+     row=dict(**base,split=split,species=s,architecture=h.portfolio,genus=h.genus,region=h.dominant_region,field_region=';'.join(sorted(field_regions[s])),n_train=len(train))
      for m,w in [('portfolio',np.ones(len(train))),('phylogeny',wp),('climate',wc),('joint',wp*wc)]:
       estimate=np.average(Yt,axis=0,weights=w);err=float(np.sum((estimate-Y[s])**2));errors[m].append(err);row[m]=err
      pred.append(row);used.append(s)
     if used:
      B=np.mean(errors['portfolio'])
      for m,errs in errors.items():
-      rows.append(dict(**base,split=split,model=m,n_test=len(used),n_genus=valid.loc[used,'genus'].nunique(),n_region=valid.loc[used,'dominant_region'].nunique(),n_portfolio=valid.loc[used,'portfolio'].nunique(),mse=np.mean(errs),skill_vs_portfolio=1-np.mean(errs)/B if B>1e-15 else np.nan,status='EXPLORATORY' if len(used)>=10 else 'LOW_SUPPORT'))
+      rows.append(dict(**base,split=split,model=m,n_test=len(used),n_genus=valid.loc[used,'genus'].nunique(),n_region=valid.loc[used,'dominant_region'].nunique(),n_field_region=len(set.union(*(field_regions[s] for s in used))),n_portfolio=valid.loc[used,'portfolio'].nunique(),mse=np.mean(errs),skill_vs_portfolio=1-np.mean(errs)/B if B>1e-15 else np.nan,status='EXPLORATORY' if len(used)>=10 else 'LOW_SUPPORT'))
     else:rows.append(dict(**base,split=split,model='none',n_test=0,status='NOT_ESTIMABLE'))
 pd.DataFrame(cov).to_csv(O/'coverage_by_portfolio.csv',index=False)
 pd.DataFrame(profiles).to_csv(O/'species_profiles.csv',index=False)
 pd.DataFrame(div).to_csv(O/'within_portfolio_disparity.csv',index=False)
 pd.DataFrame(pred).to_csv(O/'held_out_errors.csv',index=False)
+# Per field-region and architecture errors, not a pooled region-weighted estimate.
+P=pd.DataFrame(pred)
+if not P.empty:
+ Rg=P[P.split.eq('field_region')].groupby(['tier','axis','method','field_region','architecture'],as_index=False).agg(n_test=('species','size'),baseline=('portfolio','mean'),phylogeny=('phylogeny','mean'),climate=('climate','mean'),joint=('joint','mean'))
+ Rg.to_csv(O/'field_region_architecture_errors.csv',index=False)
+ for m in ['phylogeny','climate','joint']:
+  Rg[m+'_skill']=1-Rg[m]/Rg.baseline.where(Rg.baseline>1e-15)
+ Rg.to_csv(O/'field_region_architecture_errors.csv',index=False)
 R=pd.DataFrame(rows);R.to_csv(O/'prediction_comparison.csv',index=False)
 # Within-study substrate effect for Okinawa table: descriptive weighted mean,
 # pooled summaries are not independent species.
