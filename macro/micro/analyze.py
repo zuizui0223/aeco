@@ -56,7 +56,7 @@ ps=[distance(a,b) for _,g in valid.groupby('portfolio') for a,b in combinations(
 phy_scale=float(np.median(ps));assert phy_scale>0
 cov=[];profiles=[];rows=[];pred=[];div=[]
 axes=sorted(e.axis.unique())
-flags={'Rhacophorus reinwardtii':'reported ground and trunk foam vs frozen leaf/branch', 'Engystomops pustulosus':'documented unusual tree-hole foam vs floating', 'Physalaemus cuvieri':'reported bank soil contact vs frozen floating', 'Chiromantis nongkhorensis':'reported arboreal foam vs frozen floating', 'Polypedates taeniatus':'reported ground foam vs frozen leaf/branch', 'Rhacophorus vampyrus':'reported tree cavity foam vs frozen leaf/branch'}
+flags={'Polypedates insularis':'documented artificial tank/barrel substrates vs frozen leaf/branch', 'Rhacophorus reinwardtii':'reported ground and trunk foam vs frozen leaf/branch', 'Engystomops pustulosus':'documented unusual tree-hole foam vs floating', 'Physalaemus cuvieri':'reported bank soil contact vs frozen floating', 'Chiromantis nongkhorensis':'reported arboreal foam vs frozen floating', 'Polypedates taeniatus':'reported ground foam vs frozen leaf/branch', 'Rhacophorus vampyrus':'reported tree cavity foam vs frozen leaf/branch'}
 pd.DataFrame([dict(species=s,portfolio=p.loc[s,'portfolio'],reason=r) for s,r in flags.items()]).to_csv(O/'architecture_conflict_flags.csv',index=False)
 for tier in ['primary','all','primary_compatible']:
  for axis in axes:
