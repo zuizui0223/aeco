@@ -1,0 +1,72 @@
+study	species	region	axis	estimate	lo	hi	n	unit	substrate	tier	source	locator	note
+VassilievaNguyen2026	Polypedates megacephalus	Asia	substrate					-	plant;water	primary	https://doi.org/10.3897/vz.76.e205950	pp660-661	Water edge and immersed plants; egg records, not availability
+VassilievaNguyen2026	Rhacophorus annamensis	Asia	substrate					-	plant;rock;wood	primary	https://doi.org/10.3897/vz.76.e205950	pp660-661	Observed nest attachment
+VassilievaNguyen2026	Rhacophorus vampyrus	Asia	substrate					-	wood	primary	https://doi.org/10.3897/vz.76.e205950	pp660-661	Tree cavity wall or rim
+VassilievaNguyen2026	Rhacophorus vampyrus	Asia	water_volume		25	300		mL		primary	https://doi.org/10.3897/vz.76.e205950	pp660-661	Reported cavity water volume range; usual 70-150
+VassilievaNguyen2026	Chiromantis nongkhorensis	Asia	substrate					-	plant	primary	https://doi.org/10.3897/vz.76.e205950	pp660-661	Leaves and fine twigs
+VassilievaNguyen2026	Chiromantis nongkhorensis	Asia	height		50	500		cm		primary	https://doi.org/10.3897/vz.76.e205950	pp660-661	Reported height over water; upper described 4-5 m
+Khongwir2016	Rhacophorus maximus	Asia	substrate					-	plant;rock;soil	primary	https://www.i-scholar.in/index.php/CURS/article/viewFile/92849/82340	pp1-3	Aquatic vegetation bare rock earthen bank
+Khongwir2016	Rhacophorus maximus	Asia	height		2	3		cm		primary	https://www.i-scholar.in/index.php/CURS/article/viewFile/92849/82340	p1	Vegetation subset
+Khongwir2016_rock	Rhacophorus maximus	Asia	height	30			1	cm		primary	https://www.i-scholar.in/index.php/CURS/article/viewFile/92849/82340	p3	Rock subset approximate
+SudasingheKusuminda2012	Polypedates cruciger	Asia	substrate					-	plant	primary	https://www.researchgate.net/publication/236005233	predation observation	One egg nest on leaves
+SudasingheKusuminda2012	Polypedates cruciger	Asia	height	50			1	cm		primary	https://www.researchgate.net/publication/236005233	predation observation	Lowest observed foam nest; not representative
+SudasingheKusuminda2012	Polypedates cruciger	Asia	water_length	400			1	cm		primary	https://www.researchgate.net/publication/236005233	predation observation	Pond 4 x 2.5 m
+SudasingheKusuminda2012	Polypedates cruciger	Asia	water_width	250			1	cm		primary	https://www.researchgate.net/publication/236005233	predation observation	Pond width
+SudasingheKusuminda2012	Polypedates cruciger	Asia	waterbody_depth	60			1	cm		primary	https://www.researchgate.net/publication/236005233	predation observation	Pond depth; not nest-point depth
+Shahriza2017	Polypedates leucomystax	Asia	substrate					-	plant;artificial	primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	4 egg foam nests
+Shahriza2017_pool	Polypedates leucomystax	Asia	height	100			2	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Approximate height over rock pool
+Shahriza2017_tank	Polypedates leucomystax	Asia	height	22			1	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Tank wall
+Shahriza2017_pool	Polypedates leucomystax	Asia	water_length	400			1	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Rock pool
+Shahriza2017_pool	Polypedates leucomystax	Asia	water_width	200			1	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Rock pool
+Shahriza2017_pool	Polypedates leucomystax	Asia	waterbody_depth		5	35	1	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Rock pool range
+Shahriza2017_puddle	Polypedates leucomystax	Asia	water_length	200			1	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Ephemeral puddle
+Shahriza2017_puddle	Polypedates leucomystax	Asia	water_width	100			1	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Ephemeral puddle
+Shahriza2017_puddle	Polypedates leucomystax	Asia	waterbody_depth		2	15	1	cm		primary	https://scispace.com/pdf/ecology-and-protein-composition-of-polypedates-leucomystax-4p60c8sdll.pdf	p4	Ephemeral puddle range
+Okinawa2012	Polypedates leucomystax	Asia	substrate					-	plant;rock;soil;litter;artificial	primary	https://okimu.jp/userfiles/files/page/museum/issue/bulletin/hakukiyou5/2012-1.pdf	Table 1	267 observations across substrate categories
+Okinawa2012_plant	Polypedates leucomystax	Asia	height	88	0	230	39	cm		primary	https://okimu.jp/userfiles/files/page/museum/issue/bulletin/hakukiyou5/2012-1.pdf	Table 1	Plant leaf and twig
+Okinawa2012_root	Polypedates leucomystax	Asia	height	6	0	21	13	cm		primary	https://okimu.jp/userfiles/files/page/museum/issue/bulletin/hakukiyou5/2012-1.pdf	Table 1	Root
+Okinawa2012_rock	Polypedates leucomystax	Asia	height	11	0	94	193	cm		primary	https://okimu.jp/userfiles/files/page/museum/issue/bulletin/hakukiyou5/2012-1.pdf	Table 1	Rock
+Okinawa2012_soil	Polypedates leucomystax	Asia	height	10	0	45	18	cm		primary	https://okimu.jp/userfiles/files/page/museum/issue/bulletin/hakukiyou5/2012-1.pdf	Table 1	Soil or litter
+Okinawa2012_artificial	Polypedates leucomystax	Asia	height	0			4	cm		primary	https://okimu.jp/userfiles/files/page/museum/issue/bulletin/hakukiyou5/2012-1.pdf	Table 1	Artificial object
+Itoh2020	Polypedates otilophus	Asia	substrate					-	plant	primary	https://www.biotaxa.org/hn/article/download/61025/64583	p1063	Foam nest on leaf
+Itoh2020	Polypedates otilophus	Asia	height		700			cm		primary	https://www.biotaxa.org/hn/article/download/61025/64583	p1063	Observed nesting above 7 m; lower-bound only
+Hamadryad2022	Polypedates taeniatus	Asia	substrate					-	soil	primary	https://hamadryad.org/index.php/journal/article/download/143/103/923	pp45-46	Foam nest on ground under grass
+Hamadryad2022	Polypedates taeniatus	Asia	shore_distance		47	410		cm		primary	https://hamadryad.org/index.php/journal/article/download/143/103/923	discussion	Distance to water not height
+RodriguezMunoz2019	Pleurodema tucumanum	SouthAmerica	substrate					-	water	primary	https://www.academia.edu/61106008/	pp119-122	Floating egg foam nests
+RodriguezMunoz2019	Pleurodema tucumanum	SouthAmerica	egg_water_depth	11.8			18	cm		primary	https://www.academia.edu/61106008/	p122	Mean water below egg nest SE 6.33 cm
+RodriguezMunoz2019	Pleurodema tucumanum	SouthAmerica	water_length	435			1	cm		primary	https://www.academia.edu/61106008/	p120	One temporary breeding pond
+RodriguezMunoz2019	Pleurodema tucumanum	SouthAmerica	water_width	86			1	cm		primary	https://www.academia.edu/61106008/	p120	One temporary breeding pond
+RodriguezMunoz2019	Pleurodema tucumanum	SouthAmerica	waterbody_depth		3.5	7	1	cm		primary	https://www.academia.edu/61106008/	p120	Pond min max depth
+Haddad2005	Aplastodiscus perviridis	SouthAmerica	substrate					-	water	primary	https://acervodigital.unesp.br/handle/11449/20987	results	Eggs in floating layer inside excavated chamber
+Haddad2005	Aplastodiscus perviridis	SouthAmerica	chamber_water_depth	1.9	1	3	8	cm		primary	https://www.researchgate.net/publication/233684399	Results	8 nests not all confirmed occupied at measurement
+Haddad2005	Aplastodiscus perviridis	SouthAmerica	chamber_width	8.6	7	10	8	cm		primary	https://www.researchgate.net/publication/233684399	Results	Maximum chamber diameter not pond area
+UNESP2006	Aplastodiscus leucopygius	SouthAmerica	chamber_water_depth	3.5	2	4.2	17	cm		primary	https://repositorio.unesp.br/server/api/core/bitstreams/878f1722-07cf-4f1a-b672-2371eefbdaea/content	p79	Water depth in nest not necessarily all occupied
+UNESP2006	Aplastodiscus leucopygius	SouthAmerica	chamber_width	6.5	4.5	7.1	20	cm		primary	https://repositorio.unesp.br/server/api/core/bitstreams/878f1722-07cf-4f1a-b672-2371eefbdaea/content	p79	Excavated nest diameter
+Kielgast2009	Chiromantis rufescens	Africa	substrate					-	animal_structure	primary	https://www.salamandra-journal.com/index.php/contents/2009-vol-45/26-kielgast-j-s-loetters/file	p170	Remains in two deserted weaver nests; not witnessed oviposition
+Hamadryad2022_Deuti	Chiromantis simus	Asia	substrate					-	plant	secondary	https://hamadryad.org/index.php/journal/article/download/143/103/923	Table 3	Deuti citation
+Hamadryad2022_Deuti	Chiromantis simus	Asia	height		6	68		cm		secondary	https://hamadryad.org/index.php/journal/article/download/143/103/923	Table 3	Height above water cited from Deuti
+Hamadryad2022_Langrai	Rhacophorus bipunctatus	Asia	substrate					-	plant	secondary	https://hamadryad.org/index.php/journal/article/download/143/103/923	Table 3	Grass and branches
+Hamadryad2022_Kadadevaru	Rhacophorus malabaricus	Asia	substrate					-	plant;litter	secondary	https://hamadryad.org/index.php/journal/article/download/143/103/923	Table 3	Branches or leaf litter ground
+Hamadryad2022_Biju	Rhacophorus lateralis	Asia	substrate					-	plant	secondary	https://hamadryad.org/index.php/journal/article/download/143/103/923	Table 3	Single leaf
+Hamadryad2022_Girish	Polypedates maculatus	Asia	substrate					-	artificial	secondary	https://hamadryad.org/index.php/journal/article/download/143/103/923	Table 3	Concrete above water
+Hamadryad2022_Tesla	Polypedates megacephalus	Asia	substrate					-	plant	secondary	https://hamadryad.org/index.php/journal/article/download/143/103/923	Table 3	Vegetation and twigs
+Giaretta2004	Leptodactylus furnarius	SouthAmerica	substrate					-	soil	primary	https://www.zobodat.at/pdf/HER_16_3_4_0115-0126.pdf	pp115-122	Egg chamber dug in soil
+ArzabePrado2006	Leptodactylus fuscus	SouthAmerica	substrate					-	soil	primary	https://www1.rc.unesp.br/ib/zoologia/anuros/PDFs/Arzabe%20%26%20Prado%202006%20-%20L.%20fuscus%20group%20nest%20architectures.pdf	p24	Muddy pond margin chamber
+ArzabePrado2006	Leptodactylus mystaceus	SouthAmerica	substrate					-	soil	primary	https://www1.rc.unesp.br/ib/zoologia/anuros/PDFs/Arzabe%20%26%20Prado%202006%20-%20L.%20fuscus%20group%20nest%20architectures.pdf	p24	Exposed muddy basin chamber
+Pseudophryne2012	Pseudophryne guentheri	Oceania	substrate					-	soil	primary	https://doi.org/10.1111/j.1558-5646.2012.01616.x	Study species	Direct contact with soil
+Myobatrachus1981	Myobatrachus gouldii	Oceania	substrate					-	soil	primary	https://doi.org/10.1071/WR9810451	Abstract	Sandy subterranean egg location
+Physalaemus2014	Physalaemus gracilis	SouthAmerica	substrate					-	water	primary	https://www.biotaxa.org/hn/article/download/7918/10040	p565	Communal floating nest at pond margin
+Biju2013	Rhacophorus calcadensis	Asia	substrate					-	plant	primary	https://doi.org/10.11646/zootaxa.3636.2.3	p259	Observed single and multiple leaf nests
+Biju2013	Rhacophorus lateralis	Asia	substrate					-	plant	primary	https://doi.org/10.11646/zootaxa.3636.2.3	pp259-260	Six mating observations on single leaf
+Biju2013	Rhacophorus malabaricus	Asia	substrate					-	plant;soil;rock	primary	https://doi.org/10.11646/zootaxa.3636.2.3	pp260-261	Eight on leaves two ground or rock
+Biju2013	Rhacophorus malabaricus	Asia	height	200			1	cm		primary	https://doi.org/10.11646/zootaxa.3636.2.3	p261	Approximate height one mating
+Biju2013	Rhacophorus pseudomalabaricus	Asia	substrate					-	plant	primary	https://doi.org/10.11646/zootaxa.3636.2.3	pp261-262	Seven mating events on leaves
+Biju2013	Rhacophorus pseudomalabaricus	Asia	height		200	600	7	cm		primary	https://doi.org/10.11646/zootaxa.3636.2.3	pp261-262	Leaf height above pools during mating and nesting
+Deuti2010	Chiromantis simus	Asia	substrate					-	plant	primary	https://www.researchgate.net/publication/289342462	Abstract	67 nests per year on 13 plant species and three inanimate objects; artificial category conservative only if inanimate objects not verified artificial; excluded artificial
+Vassilieva2016	Rhacophorus helenae	Asia	substrate					-	plant	primary	https://doi.org/10.11646/zootaxa.4127.3.6	Abstract	Spawning observed nests suspended in trees
+Eterovick2020	Phasmahyla jandaia	SouthAmerica	substrate					-	plant	secondary	https://www.ib.unicamp.br/museu_zoologia/system/files/2022-01/anf%C3%ADbios%20anuros%20Serra%20do%20Cip%C3%B3%20Eterovick%20et%20al.%202020.pdf	p139	Species account
+Eterovick2020	Phasmahyla jandaia	SouthAmerica	height		10	150		cm		secondary	https://www.ib.unicamp.br/museu_zoologia/system/files/2022-01/anf%C3%ADbios%20anuros%20Serra%20do%20Cip%C3%B3%20Eterovick%20et%20al.%202020.pdf	p139	Species account
+Eterovick2020	Leptodactylus mystacinus	SouthAmerica	substrate					-	soil	secondary	https://herpeto.org/wp-content/uploads/2020/11/ANFIBIOS-DA-SERRA-DO-CIPO.pdf	p198	Eggs in burrows
+BDI2022	Afrixalus delicatus	Africa	substrate					-	plant	secondary	https://thebdi.org/2022/03/24/delicate-leaf-folding-frog-afrixalus-delicatus/	Breeding	Plants actively used during oviposition
+BDI2021	Chiromantis xerampelina	Africa	substrate					-	plant;rock;artificial	secondary	https://thebdi.org/2021/11/24/southern-foam-nest-frog-chiromantis-xerampelina/	Breeding	Plants rocks manmade structures
+Guide2014	Hemisus marmoratus	Africa	substrate					-	soil;rock	secondary	https://morphology-online.ru/ysn/calibrelibrary/Spawls%2C%20S_/Pocket%20Guide%20to%20Reptiles%20%26%20Amphibians%20of%20East%20Africa%20%284973%29/Pocket%20Guide%20to%20Reptiles%20%26%20Amphibians%20of%20E%20-%20Spawls%2C%20S_.pdf	p173	Guide: cavity or under stone
