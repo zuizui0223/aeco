@@ -1,0 +1,6 @@
+# Executed source-discovery and fixed-pool audit
+Run: https://github.com/zuizui0223/aeco/actions/runs/52209136200
+Artifact 18014219605 (SHA256 951e79097fc05737952dfad5a4f4a8e8ab87b6bb121665363244e7ade7405400, verified after download).
+Execution succeeded. 408 pinned species, 17 manually screened source records, 2 qualitative same-waterbody studies, 7 distinct study-pairs, 8 site-pair incidences, 7 phylogenetic distances, zero matched quantitative shared availability count rows. No p-value, no estimated global phylogenetic effect.
+Crossref: 9/12 requests succeeded, 900 hits, 747 distinct DOI records, 38 have at least one exact fixed-pool species name in the title/abstract, of which 13 mention two or more. Three queries failed HTTP 429; discovery is incomplete. The 38 are bibliographic candidates only, not evidence of oviposition or eligibility. The shortlist is retained with DOI and names for focused full-text recovery. 747-candidate raw metadata and per-query logs in artifact.
+One follow-up candidate, Nieva Cocilio et al. 2020 (10.15517/rbt.v68i3.40390), explicitly measures available microhabitat but compares individual frog encounter microhabitat, not verified egg/clutch selection. This illustrates why adult habitat selection cannot be substituted for oviposition data. 

@@ -1,0 +1,9 @@
+study_id,site_id,window,axis,species_a,species_b,portfolio,phy_distance,observed_a,observed_b,contrast,availability_verified
+Lee1967,reported_sympatric_swamp,April-May,position,Heleioporus albopunctatus,Heleioporus eyrei,foam_depression,40.747052699,interior,interior,same_reported_category,False
+Lee1967,reported_sympatric_swamp,April-May,position,Heleioporus albopunctatus,Heleioporus psammophilus,foam_depression,70.23210140500001,interior,interior,same_reported_category,False
+Lee1967,reported_sympatric_swamp,April-May,position,Heleioporus albopunctatus,Heleioporus inornatus,foam_depression,70.23210140500001,interior,margin,different_reported_category,False
+Lee1967,reported_sympatric_swamp,April-May,position,Heleioporus eyrei,Heleioporus psammophilus,foam_depression,70.23210141,interior,interior,same_reported_category,False
+Lee1967,reported_sympatric_swamp,April-May,position,Heleioporus eyrei,Heleioporus inornatus,foam_depression,70.23210141,interior,margin,different_reported_category,False
+Lee1967,reported_sympatric_swamp,April-May,position,Heleioporus psammophilus,Heleioporus inornatus,foam_depression,12.343779936,interior,margin,different_reported_category,False
+Shangpliang2018,I,April-early May,substrate,Rhacophorus maximus,Rhacophorus bipunctatus,foam_leaf_branch,122.87021421,various_water_associated,leaf;rotten_log_above_water,indeterminate,False
+Shangpliang2018,II,April-early May,substrate,Rhacophorus maximus,Rhacophorus bipunctatus,foam_leaf_branch,122.87021421,various_water_associated,leaf;rotten_log_above_water,indeterminate,False

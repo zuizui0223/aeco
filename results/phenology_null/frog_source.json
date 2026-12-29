@@ -1,0 +1,18 @@
+{
+  "FrogID": {
+    "url": "https://dwca-exports.ala.org.au/dr14760.zip",
+    "sha256": "5c00726dd60f3fe4b359e5b420b4e52dd5969b269fd8657f251602828de8c3a8",
+    "eml_titles": [
+      "FrogID"
+    ],
+    "counts": {
+      "raw_rows": 1183011,
+      "matched_rows": 130623,
+      "qualified_rows": 121577
+    },
+    "events_conflicted": 0,
+    "candidate_site_pairs": 1688,
+    "sites": 1051,
+    "matched_species": 24
+  }
+}

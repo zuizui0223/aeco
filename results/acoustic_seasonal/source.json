@@ -1,0 +1,40 @@
+{
+  "source": {
+    "metadata_url": "https://api.gbif.org/v1/occurrence/download/0036546-240321170329656",
+    "download_key": "0036546-240321170329656",
+    "doi": "10.15468/dl.gv57xr",
+    "status": "archive_recovered",
+    "metadata_sha256": "e85478fc95ed1b00bf6c76ae3f1faf3e04b5435fa987b4e37f6c42492b56ef51",
+    "metadata": {
+      "key": "0036546-240321170329656",
+      "doi": "10.15468/dl.gv57xr",
+      "status": "SUCCEEDED",
+      "size": 1131901120,
+      "totalRecords": 2239932,
+      "downloadLink": "https://api.gbif.org/v1/occurrence/download/request/0036546-240321170329656.zip"
+    },
+    "archive_final_url": "https://occurrence-download.gbif.org/occurrence/download/request/0036546-240321170329656.zip",
+    "archive_bytes": 1131901120,
+    "archive_sha256": "e836c053d9b85b506cc96482959f07b41e09d9c533d78b7be6b433127dae837c",
+    "member": "occurrence.txt",
+    "member_bytes": 4186949154,
+    "member_crc32": "033fde75"
+  },
+  "counts": {
+    "raw": 2239932,
+    "qualified_dated": 55269,
+    "precision_5km": 18679,
+    "explicit_breeding_rows": 0
+  },
+  "explicit_terms": {},
+  "optional_fields": [
+    "reproductiveCondition",
+    "behavior"
+  ],
+  "acoustic_calendar_rows": 320,
+  "forti_rows": 128,
+  "forti_region_species": 48,
+  "combined_region_species": 89,
+  "voucher_species": 154,
+  "unique_location_months": 5506
+}

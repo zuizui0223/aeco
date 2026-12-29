@@ -1,0 +1,40 @@
+name: Same-waterbody oviposition use availability audit
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['scripts/pond_niche.py','scripts/pond_niche_discover.py','data/literature/pond_niche/**','.github/workflows/pond_niche.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - uses: actions/download-artifact@v4
+        with:
+          name: breeding-axes-results
+          run-id: 52116941835
+          github-token: ${{ github.token }}
+          path: inputs/breeding_axes
+      - run: cp inputs/breeding_axes/species_axes.csv inputs/species_axes.csv
+      - uses: actions/download-artifact@v4
+        with:
+          name: displacement-inputs
+          run-id: 50233265901
+          github-token: ${{ github.token }}
+          path: inputs/displacement
+      - run: find inputs/displacement -name consensus.tre -exec cp {} inputs/consensus.tre \;
+      - run: python -u scripts/pond_niche.py
+      - run: python -u scripts/pond_niche_discover.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pond-niche-results
+          path: results/pond_niche/

@@ -1,0 +1,33 @@
+{
+  "frozen_pool_n": 408,
+  "frozen_pool_sha256": "b7cf4431fea362ab1c07f25bc4d94ae4f27ce3422d2283d6c45d5c4024cef136",
+  "tree_sha256": "5468a97e294f1ea8693bf9abbd85c5b81485de91bd95b835a1da42d5ec16bdf2",
+  "screened_records": 17,
+  "screen_status_counts": {
+    "no_shared_availability": 4,
+    "external_use_only": 3,
+    "external_availability": 2,
+    "community_not_egg_availability": 2,
+    "qualitative_same_swamp": 1,
+    "qualitative_same_waterbody": 1,
+    "calling_not_eggs": 1,
+    "single_focal_species": 1,
+    "different_portfolio": 1,
+    "experimental_not_field_availability": 1
+  },
+  "qualitative_studies": 2,
+  "qualitative_site_pair_incidences": 8,
+  "qualitative_unique_study_pairs": 7,
+  "qualitative_unique_pair_labels": {
+    "same_reported_category": 3,
+    "different_reported_category": 3,
+    "indeterminate": 1
+  },
+  "qualitative_species_n": 6,
+  "qualitative_pairs_with_phy_distance": 7,
+  "primary_count_rows": 0,
+  "eligible_conditional_pair_tests": 0,
+  "primary_inference": "NOT_ESTIMABLE_NO_MATCHED_AVAILABILITY",
+  "global_phylogenetic_effect": null,
+  "global_p": null
+}

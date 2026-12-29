@@ -1,0 +1,59 @@
+name: Acoustic breeding-season frozen score
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['scripts/acoustic_score.py','.github/workflows/acoustic_score.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  deletion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyproj scipy openpyxl pyreadr xarray timezonefinder
+      - uses: actions/download-artifact@v4
+        with:
+          name: v35-rainfall-pools
+          run-id: 46615284680
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: displacement-inputs
+          run-id: 50233265901
+          github-token: ${{ github.token }}
+          path: inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: v31-biogenic-architecture
+          run-id: 46601010674
+          github-token: ${{ github.token }}
+          path: inputs
+      - run: |
+          cp inputs/species_rainfall.csv rain.csv
+          cp inputs/{consensus.tre,cells.csv.gz,species_portfolios.csv,architecture_grid_*km.csv} .
+          true
+      - uses: actions/download-artifact@v4
+        with:
+          name: acoustic_seasonal-results
+          run-id: 52100783524
+          github-token: ${{ github.token }}
+          path: results/acoustic_seasonal
+      - run: |
+          python -c "import json; from pathlib import Path; r=json.loads(Path('results/acoustic_seasonal/acoustic_source.json').read_text()); assert r['FrogID']['sha256']=='5c00726dd60f3fe4b359e5b420b4e52dd5969b269fd8657f251602828de8c3a8'; assert json.loads(Path('results/acoustic_seasonal/source.json').read_text())['acoustic_calendar_rows']==320"
+          OPENBLAS_NUM_THREADS=1 python -u scripts/acoustic_score.py
+          cat results/acoustic_seasonal/summary.csv
+          cat results/acoustic_seasonal/paired_gain.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acoustic_seasonal-scored
+          path: |
+            results/acoustic_seasonal/*.csv
+            results/acoustic_seasonal/*.json

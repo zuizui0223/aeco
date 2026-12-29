@@ -1,0 +1,63 @@
+name: Fixed-pool measured oviposition microdiversity
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['macro/micro/**','.github/workflows/microdiversity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - uses: actions/download-artifact@v4
+        with:
+          name: breeding-axes-results
+          run-id: 52116941835
+          github-token: ${{ github.token }}
+          path: inputs/axes
+      - uses: actions/download-artifact@v4
+        with:
+          name: displacement-inputs
+          run-id: 50233265901
+          github-token: ${{ github.token }}
+          path: inputs/displacement
+      - uses: actions/download-artifact@v4
+        with:
+          name: v35-rainfall-pools
+          run-id: 46615284680
+          github-token: ${{ github.token }}
+          path: inputs/rain
+      - run: OPENBLAS_NUM_THREADS=1 python macro/micro/analyze.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microdiversity-results
+          path: results/microdiversity/
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas
+      - uses: actions/download-artifact@v4
+        with:
+          name: breeding-axes-results
+          run-id: 52116941835
+          github-token: ${{ github.token }}
+          path: inputs/axes
+      - run: python -u macro/micro/discover.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: microdiversity-discovery
+          path: results/micro_discovery/

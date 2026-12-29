@@ -1,0 +1,30 @@
+name: Continuous breeding overlap sensitivity
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['scripts/continuous_phenology.py','.github/workflows/phenology_continuous.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - uses: actions/download-artifact@v4
+        with:
+          name: phenology-expansion-results
+          run-id: 52104837162
+          github-token: ${{ github.token }}
+          path: results/phenology_expansion
+      - run: OPENBLAS_NUM_THREADS=1 python -u scripts/continuous_phenology.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phenology-continuous-results
+          path: results/phenology_continuous/

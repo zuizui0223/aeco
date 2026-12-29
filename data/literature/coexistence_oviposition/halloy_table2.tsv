@@ -1,0 +1,19 @@
+pool	size	z	n_half_months	reported_p_upper
+1	small	-0.27	60	
+2	small	-0.64	63	
+3	small	0.83	59	
+4	small	2.90	65	0.005
+5	small	0.19	56	
+6	small	3.14	67	0.001
+1	medium	-2.74	58	0.005
+2	medium	-4.33	61	0.00005
+3	medium	-2.51	58	0.01
+4	medium	-3.13	66	0.001
+5	medium	-3.44	58	0.0005
+6	medium	-1.64	64	0.05
+1	large	-3.28	61	0.001
+2	large	-3.37	62	0.0005
+3	large	-2.60	58	0.005
+4	large	-2.58	65	0.005
+5	large	-2.78	59	0.005
+6	large	-2.78	62	0.005

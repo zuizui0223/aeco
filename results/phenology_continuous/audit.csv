@@ -1,0 +1,5 @@
+dataset,breadth_or_effort_control,edges,strata,mobile_strata,sites,blocks
+forti_literature_month,True,279,132,29,11,2
+forti_literature_month,False,279,48,23,13,2
+anuraset_event,True,22,14,3,2,2
+anuraset_event,False,22,6,3,2,2

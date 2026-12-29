@@ -1,0 +1,68 @@
+{
+  "source": "Crossref",
+  "queries": [
+    {
+      "query": "anuran oviposition site selection microhabitat sympatric species",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "frog egg clutch deposition habitat availability pond co-occurring species",
+      "n_returned": 0,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "amphibian breeding microhabitat resource partitioning egg masses pond",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "foam nest oviposition site selection sympatric frogs",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "Leptodactylus Physalaemus nesting sites microhabitat breeding pond",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "Rhacophorus Polypedates foam nests oviposition substrate pond",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "Heleioporus Limnodynastes breeding nest microhabitat sympatric",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "anuran egg deposition microhabitat random points available habitat",
+      "n_returned": 0,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "anuros sítios de oviposição microhabitat ninhos espuma simpatria",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "anuros sitios de oviposición microhábitat nidos espuma simpatría",
+      "n_returned": 100,
+      "error": null
+    },
+    {
+      "query": "frog reproductive niche partitioning egg laying water body habitat selection",
+      "n_returned": 0,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "amphibian egg mass microhabitat availability sympatric stream pools",
+      "n_returned": 100,
+      "error": null
+    }
+  ],
+  "unique_doi_candidates": 747,
+  "candidates_with_fixed_species_text_hits": 38,
+  "note": "Bibliographic discovery only; no ecological inference or eligibility from metadata. Query results are ranked, not exhaustive."
+}
