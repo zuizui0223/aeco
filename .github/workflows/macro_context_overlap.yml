@@ -1,0 +1,30 @@
+name: Within-pair rainfall moderation of breeding overlap
+on:
+  pull_request:
+    branches: [analysis/regional-community-composition-v1]
+    paths: ['scripts/macro_context_overlap.py','.github/workflows/macro_context_overlap.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - uses: actions/download-artifact@v4
+        with:
+          name: breeding-axes-results
+          run-id: 52116941835
+          github-token: ${{ github.token }}
+          path: inputs/axes
+      - run: OPENBLAS_NUM_THREADS=1 python -u scripts/macro_context_overlap.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-context-overlap-results
+          path: results/macro_context/
